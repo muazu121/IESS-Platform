@@ -1824,6 +1824,31 @@ window.IESS_DB = (function(){
     const { doc, deleteDoc } = window.firebaseSDK;
     await deleteDoc(doc(db, 'iess_data', key));
   }
+
+  function mergeQuizResultJSON(current,incoming){
+    try{
+      const localResults=JSON.parse(current||'[]');
+      const remoteResults=JSON.parse(incoming||'[]');
+      if(!Array.isArray(localResults)||!Array.isArray(remoteResults)) return incoming;
+      const merged=new Map();
+      [...remoteResults,...localResults].forEach(result=>{
+        if(!result||!result.quizId) return;
+        const email=String(result.userEmail||'').trim().toLowerCase();
+        const name=String(result.userName||'').trim().replace(/\s+/g,' ').toLowerCase();
+        const key=result.quizId+'|'+(email||name);
+        const existing=merged.get(key);
+        const resultTime=Date.parse(result.timestamp)||0;
+        const existingTime=Date.parse(existing?.timestamp)||0;
+        if(!existing||resultTime>=existingTime) merged.set(key,result);
+      });
+      return JSON.stringify([...merged.values()].sort((a,b)=>
+        (Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0)
+      ));
+    }catch(error){
+      console.warn('[IESS_DB] Quiz result merge skipped:',error.message);
+      return incoming;
+    }
+  }
   
   // ── Initialize Firebase if config is set ──
   async function tryConnect(){
@@ -1869,8 +1894,16 @@ window.IESS_DB = (function(){
             const incoming = data?.value;
             if(typeof incoming !== 'string') return;
             const cur = localStorage.getItem(key);
-            if(cur !== incoming){
-              localStorage.setItem(key, incoming);
+            let effective=incoming;
+            if(key==='iess_quiz_results'){
+              effective=mergeQuizResultJSON(cur,incoming);
+              if(effective!==incoming){
+                localStorage.setItem(key,effective);
+                _remoteSet(key,effective).catch(err=>console.warn('[IESS_DB] Quiz merge upload failed:',err.message));
+              }
+            }
+            if(cur !== effective){
+              localStorage.setItem(key, effective);
               console.log('[IESS_DB] ⇣ synced from remote: '+key);
               updateListeners.forEach(cb => { try{ cb(key); }catch(e){} });
             }
@@ -2834,6 +2867,10 @@ function sp(id,el){
     logActivity('PAGE OPENED','Opened '+(pageLabels[id]||id),'info');
   }
   
+  if(id==='dashboard'){
+    renderDashboard();
+    renderStaffParticipantScores();
+  }
   if(id==='participants') renderParticipants();
   if(id==='applications') {
     if(!enrollmentUnsubscribe) initEnrollmentFeed();
@@ -2867,9 +2904,10 @@ function renderStaffParticipantScores(){
   const countBadge = document.getElementById('staff-participant-score-count');
   if(!body || !countBadge) return;
 
+  const participantEmails=new Set(ALL_PARTICIPANTS.map(item=>String(item.email||'').toLowerCase()));
   const results = loadQuizResults().filter(r =>
-    r.userRole === 'Participant' &&
-    ASSESSMENT_QUIZ_IDS.includes(r.quizId)
+    ASSESSMENT_QUIZ_IDS.includes(r.quizId) &&
+    (r.userRole === 'Participant' || participantEmails.has(String(r.userEmail||'').toLowerCase()))
   );
 
   const participants = new Map();
@@ -3832,8 +3870,9 @@ function getCertificateParticipantIndex(){
   const groups=new Map();
   loadQuizResults().forEach(result=>{
     if(!CERTIFICATE_ASSESSMENT_IDS.includes(result.quizId)) return;
-    if(result.userRole && result.userRole!=='Participant') return;
     const email=String(result.userEmail||'').trim().toLowerCase();
+    const listedParticipant=ALL_PARTICIPANTS.some(item=>String(item.email||'').toLowerCase()===email);
+    if(result.userRole && result.userRole!=='Participant' && !listedParticipant) return;
     const key=email||('name:'+normalizeCertificatePerson(result.userName));
     if(!groups.has(key)) groups.set(key,[]);
     groups.get(key).push(result);
