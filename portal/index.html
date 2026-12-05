@@ -289,6 +289,209 @@ tbody tr:last-child td{border:none;}
 .cert-sealblk{text-align:center;}
 .cert-seal-img{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto;}
 
+/* ═══ PARTNER CERTIFICATE — INTERNATIONAL EDITION ═══ */
+#certPreview.cert-a4{
+  width:794px;height:560px;background:#FCFAF4;border:0;border-radius:0;
+  box-shadow:0 22px 64px rgba(20,38,29,.18);
+}
+#certPreview.cert-a4::before,#certPreview.cert-a4::after{display:none!important;}
+#certPreview>.cv2{display:block;}
+#certPreview>:not(.cv2){display:none!important;}
+.cv2{
+  --cv2-forest:#123C2E;--cv2-green:#236B4F;--cv2-deep:#09271E;
+  --cv2-gold:#B18A4B;--cv2-gold-light:#DFC98F;--cv2-gold-deep:#765526;
+  --cv2-ivory:#FCFAF4;--cv2-ink:#142A22;--cv2-muted:#617269;
+  position:absolute;inset:0;overflow:hidden;background:var(--cv2-ivory);
+  color:var(--cv2-ink);font-family:'Cormorant Garamond',serif;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+}
+.cv2::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 0 0,rgba(35,107,79,.12) 0 1px,transparent 1.5px) 0 0/11px 11px,
+    radial-gradient(circle at 100% 100%,rgba(177,138,75,.09) 0 1px,transparent 1.5px) 0 0/13px 13px,
+    radial-gradient(ellipse 310px 260px at 5% 100%,rgba(35,107,79,.09),transparent 68%),
+    radial-gradient(ellipse 330px 280px at 100% 0%,rgba(177,138,75,.11),transparent 68%);
+  opacity:.75;pointer-events:none;
+}
+.cv2::after{
+  content:'AEE × IESS';position:absolute;left:50%;top:51%;transform:translate(-50%,-50%) rotate(-8deg);
+  font-size:126px;font-weight:700;letter-spacing:8px;color:rgba(18,60,46,.026);
+  white-space:nowrap;pointer-events:none;
+}
+.cv2-arc{
+  position:absolute;border:1px solid rgba(177,138,75,.28);border-radius:50%;pointer-events:none;
+}
+.cv2-arc-a{width:320px;height:320px;left:-205px;top:-155px;box-shadow:0 0 0 12px rgba(177,138,75,.035),0 0 0 25px rgba(18,60,46,.025);}
+.cv2-arc-b{width:380px;height:380px;right:-245px;bottom:-230px;box-shadow:0 0 0 13px rgba(18,60,46,.035),0 0 0 28px rgba(177,138,75,.025);}
+.cv2-frame-outer{position:absolute;inset:10px;border:1.5px solid var(--cv2-gold);pointer-events:none;}
+.cv2-frame-inner{position:absolute;inset:16px;border:1px solid rgba(177,138,75,.45);pointer-events:none;}
+.cv2-frame-inner::before,.cv2-frame-inner::after{
+  content:'';position:absolute;width:6px;height:6px;background:var(--cv2-gold);
+  top:-3.5px;transform:rotate(45deg);
+}
+.cv2-frame-inner::before{left:-3.5px;}
+.cv2-frame-inner::after{right:-3.5px;}
+.cv2-spine-l,.cv2-spine-r{position:absolute;top:98px;bottom:98px;width:5px;z-index:2;}
+.cv2-spine-l{left:10px;background:linear-gradient(180deg,transparent,var(--cv2-forest) 22%,var(--cv2-gold) 50%,var(--cv2-forest) 78%,transparent);}
+.cv2-spine-r{right:10px;background:linear-gradient(180deg,transparent,var(--cv2-gold) 20%,var(--cv2-forest) 50%,var(--cv2-gold) 80%,transparent);}
+.cv2-content{
+  position:relative;z-index:3;height:100%;box-sizing:border-box;
+  padding:22px 30px 14px;display:flex;flex-direction:column;
+}
+.cv2-header{
+  display:grid;grid-template-columns:1fr 136px 1fr;align-items:center;gap:14px;
+  min-height:67px;padding:0 12px 12px;border-bottom:1px solid rgba(177,138,75,.38);
+}
+.cv2-partner{display:flex;align-items:center;gap:11px;min-width:0;}
+.cv2-partner:last-child{flex-direction:row-reverse;text-align:right;}
+.cv2-logo-shell{
+  width:57px;height:57px;border-radius:50%;background:#fff;flex:0 0 57px;
+  padding:3px;border:1px solid rgba(177,138,75,.7);
+  box-shadow:0 0 0 3px rgba(255,255,255,.75),0 4px 12px rgba(18,60,46,.1);
+  overflow:hidden;
+}
+.cv2-logo-shell img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover;}
+.cv2-partner-label{
+  font:600 6.8px/1 'DM Mono',monospace;color:var(--cv2-gold-deep);
+  letter-spacing:1.6px;text-transform:uppercase;margin-bottom:4px;
+}
+.cv2-partner-name{
+  font:700 11.5px/1.03 'Cormorant Garamond',serif;color:var(--cv2-forest);
+  letter-spacing:.25px;text-transform:uppercase;
+}
+.cv2-partner-note{
+  margin-top:3px;font:500 6.5px/1.2 'DM Sans',sans-serif;color:var(--cv2-muted);
+  letter-spacing:.45px;text-transform:uppercase;white-space:nowrap;
+}
+.cv2-partner-pill{
+  text-align:center;position:relative;
+}
+.cv2-partner-pill::before,.cv2-partner-pill::after{
+  content:'';position:absolute;top:50%;width:28px;height:1px;background:linear-gradient(90deg,transparent,var(--cv2-gold));
+}
+.cv2-partner-pill::before{left:-1px;}
+.cv2-partner-pill::after{right:-1px;transform:rotate(180deg);}
+.cv2-partner-mark{
+  width:43px;height:43px;margin:0 auto 4px;border:1px solid var(--cv2-gold);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font:700 12px/1 'DM Mono',monospace;color:var(--cv2-forest);
+  background:linear-gradient(145deg,#fffdf7,#f2ead8);
+  box-shadow:inset 0 0 0 4px var(--cv2-ivory),inset 0 0 0 5px rgba(177,138,75,.32);
+}
+.cv2-partner-pill span:last-child{
+  display:block;font:600 6px/1 'DM Mono',monospace;letter-spacing:1.7px;
+  color:var(--cv2-gold-deep);text-transform:uppercase;
+}
+.cv2-award{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;min-height:0;padding:5px 0 4px;
+}
+.cv2-eyebrow{
+  font:600 7px/1 'DM Mono',monospace;letter-spacing:3px;text-transform:uppercase;
+  color:var(--cv2-gold-deep);margin-bottom:3px;
+}
+.cv2-title{
+  margin:0;font-size:31px;line-height:.92;font-weight:700;letter-spacing:2.2px;
+  text-transform:uppercase;color:var(--cv2-forest);
+}
+.cv2-title-sub{
+  margin-top:2px;font:600 8.5px/1 'DM Mono',monospace;letter-spacing:3.3px;
+  color:var(--cv2-gold-deep);text-transform:uppercase;
+}
+.cv2-ornament{display:flex;align-items:center;justify-content:center;gap:8px;width:260px;margin:6px auto 3px;}
+.cv2-ornament span{height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--cv2-gold));}
+.cv2-ornament span:last-child{transform:rotate(180deg);}
+.cv2-ornament i{font-style:normal;color:var(--cv2-gold);font-size:10px;}
+.cv2-presented{
+  margin:1px 0 0;font:italic 10.5px/1.2 'Cormorant Garamond',serif;
+  color:var(--cv2-muted);letter-spacing:1.1px;
+}
+.cv2-recipient{
+  min-height:39px;max-width:635px;margin:3px auto 0;
+  font-size:40px;line-height:.98;font-weight:700;letter-spacing:.6px;
+  color:var(--cv2-deep);white-space:normal;overflow:visible;
+}
+.cv2-name-rule{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:390px;margin:1px auto 4px;
+}
+.cv2-name-rule span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(177,138,75,.75));}
+.cv2-name-rule span:last-child{transform:rotate(180deg);}
+.cv2-name-rule i{width:5px;height:5px;background:var(--cv2-gold);transform:rotate(45deg);}
+.cv2-description{
+  max-width:610px;margin:0 auto;font:400 9.7px/1.42 'DM Sans',sans-serif;
+  color:#41544B;letter-spacing:.05px;
+}
+.cv2-description strong{font-weight:700;color:var(--cv2-forest);}
+.cv2-award-row{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:5px;}
+.cv2-grade{
+  display:inline-flex;align-items:center;justify-content:center;min-width:91px;
+  height:23px;padding:0 14px;border-radius:2px;color:#fff;
+  font:700 7.5px/1 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.52);box-shadow:0 0 0 1px rgba(18,60,46,.12);
+}
+.cv2-grade.grade-distinction{background:linear-gradient(110deg,#80602D,#BE9654 50%,#7C5927);}
+.cv2-grade.grade-merit{background:linear-gradient(110deg,#174936,#2C7858 52%,#123C2E);}
+.cv2-grade.grade-pass{background:linear-gradient(110deg,#234B60,#3D7894 52%,#203F51);}
+.cv2-grade.grade-participation{background:linear-gradient(110deg,#4D5A54,#738078 52%,#43514B);}
+.cv2-grade.grade-pending{background:linear-gradient(110deg,#7A817D,#A8AFAA 52%,#69716C);}
+.cv2-award-label{
+  font:600 6.8px/1 'DM Mono',monospace;letter-spacing:1.5px;color:var(--cv2-muted);
+  text-transform:uppercase;
+}
+.cv2-footer{
+  display:grid;grid-template-columns:1.3fr .95fr .7fr;gap:18px;align-items:end;
+  min-height:80px;padding:8px 15px 0;border-top:1px solid rgba(177,138,75,.34);
+}
+.cv2-signature{text-align:center;position:relative;}
+.cv2-signature img{height:43px;max-width:190px;object-fit:contain;display:block;margin:0 auto -2px;}
+.cv2-signature-line{height:1px;background:linear-gradient(90deg,transparent,var(--cv2-forest),transparent);margin:0 auto 4px;width:190px;}
+.cv2-signature-name{font:700 8.8px/1.15 'DM Sans',sans-serif;color:var(--cv2-deep);letter-spacing:.15px;}
+.cv2-signature-role{font:500 6.5px/1.3 'DM Sans',sans-serif;color:var(--cv2-muted);margin-top:1px;}
+.cv2-signature-reg{font:500 5.9px/1.25 'DM Mono',monospace;color:#819087;margin-top:1px;letter-spacing:.15px;}
+.cv2-meta{text-align:center;padding-bottom:2px;}
+.cv2-meta-label{font:600 5.9px/1 'DM Mono',monospace;letter-spacing:1.3px;color:#859088;text-transform:uppercase;margin-bottom:3px;}
+.cv2-meta-value{font:700 8.3px/1.25 'DM Mono',monospace;letter-spacing:.7px;color:var(--cv2-forest);}
+.cv2-meta-date{font:600 7.7px/1.3 'DM Sans',sans-serif;color:var(--cv2-gold-deep);margin-top:5px;}
+.cv2-verify{display:flex;align-items:center;justify-content:flex-end;gap:7px;}
+.cv2-qr-box{
+  width:56px;height:56px;padding:3px;background:#fff;border:1px solid rgba(177,138,75,.65);
+  box-shadow:0 0 0 2px rgba(255,255,255,.75);flex:0 0 56px;
+}
+.cv2-qr-box img{width:100%;height:100%;display:block;object-fit:contain;}
+.cv2-verify-copy{text-align:left;}
+.cv2-verify-copy strong{display:block;font:700 6.9px/1.2 'DM Mono',monospace;color:var(--cv2-forest);letter-spacing:.85px;text-transform:uppercase;}
+.cv2-verify-copy span{display:block;margin-top:3px;font:500 5.6px/1.3 'DM Sans',sans-serif;color:#7A8981;max-width:70px;}
+.cv2-legal{
+  height:10px;display:flex;align-items:flex-end;justify-content:center;
+  font:500 5.4px/1 'DM Mono',monospace;letter-spacing:.65px;color:#98A29D;
+  text-transform:uppercase;white-space:nowrap;
+}
+.cv2-corner-star{position:absolute;z-index:4;color:var(--cv2-gold);font-size:12px;line-height:1;}
+.cv2-corner-star.tl{left:25px;top:24px;}
+.cv2-corner-star.tr{right:25px;top:24px;}
+.cv2-corner-star.bl{left:25px;bottom:24px;}
+.cv2-corner-star.br{right:25px;bottom:24px;}
+.cert-ranking-box{
+  min-height:43px;padding:8px 11px;border:1px solid var(--border);border-radius:8px;
+  background:#F7FAF8;display:flex;flex-direction:column;justify-content:center;
+}
+.cert-ranking-box.ready{border-color:rgba(26,92,42,.35);background:#F2FAF4;}
+.cert-ranking-box.warn{border-color:rgba(200,125,42,.4);background:#FFF9ED;}
+.cert-ranking-box.error{border-color:rgba(220,38,38,.3);background:#FFF5F5;}
+.cert-ranking-title{font-size:12px;font-weight:800;color:var(--green);line-height:1.15;}
+.cert-ranking-title.warn{color:#9A6700;}
+.cert-ranking-title.error{color:#B42318;}
+.cert-ranking-detail{font:9px/1.25 'DM Mono',monospace;color:#7A8981;margin-top:3px;}
+.cert-ranking-note{font-size:10px;color:#7A8981;margin-top:8px;line-height:1.45;}
+@media print{
+  #cert-print-area{width:297mm!important;height:210mm!important;overflow:hidden!important;}
+  #certPreview.cert-a4{
+    width:794px!important;height:560px!important;transform:scale(1.4142);
+    transform-origin:top left;box-shadow:none!important;
+  }
+}
+
 /* CALCULATOR */
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;}
 .result-card{background:linear-gradient(135deg,var(--ink),var(--green3));
@@ -383,8 +586,8 @@ tbody tr:last-child td{border:none;}
       <input type="email" class="login-input" id="pEmailInput" placeholder="email@example.com" style="margin-bottom:10px;text-transform:lowercase;" oninput="this.value=this.value.toLowerCase().trim()">
       <label class="login-label" style="margin-bottom:4px;">Your PIN (4 letters from your email)</label>
       <input type="text" class="login-input" id="pPinInput" placeholder="e.g. abcd" maxlength="6" onkeydown="if(event.key==='Enter')doParticipantLogin()" style="text-transform:lowercase;" oninput="this.value=this.value.toLowerCase().trim()">
-      <button class="login-btn" id="participantLoginBtn" onclick="doParticipantLogin()" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">START MY QUIZ →</button>
-      <div class="login-error" id="pLoginErr">❌ Email not found in the approved participant register, or PIN incorrect.</div>
+      <button class="login-btn" onclick="doParticipantLogin()" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">START MY QUIZ →</button>
+      <div class="login-error" id="pLoginErr">❌ Email not found in Cohort 1, or PIN incorrect.</div>
       <div style="margin-top:14px;padding:10px 14px;background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:8px;font-size:10px;color:rgba(255,255,255,0.6);text-align:center;font-family:'DM Mono',monospace;line-height:1.6;">
         💡 <strong>YOUR PIN</strong> = the <strong>first 4 letters of your email</strong> (lowercase, skip numbers)<br>
         <span style="opacity:0.7;">Example: <strong>john@gmail.com</strong> → PIN is <strong>john</strong></span><br>
@@ -447,7 +650,7 @@ tbody tr:last-child td{border:none;}
     <!-- Info -->
     <div style="margin-top:24px;text-align:center;">
       <div style="font-size:11px;color:rgba(255,255,255,0.2);font-family:'DM Mono',monospace;margin-bottom:8px;">
-        This portal verifies certificates issued by IESS Ltd for Cohort 1 (2026)
+        This portal verifies partner certificates issued by AEE Foundation and IESS Ltd for Cohort 1 (2026)
       </div>
       <div style="font-size:11px;color:rgba(255,255,255,0.15);font-family:'DM Mono',monospace;">
         COREN Reg. 80576 · CAC Registered · +234 806 786 9112
@@ -560,41 +763,6 @@ tbody tr:last-child td{border:none;}
           <div class="dashboard-insights-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" id="dash-insights"></div>
         </div>
       </div>
-
-    <div class="card" id="application-intake-card" style="margin-top:22px;display:none;">
-      <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div>
-          <div class="card-title">Application Intake Control</div>
-          <div style="font-size:12px;color:var(--grey);margin-top:4px;">Chairman/MD control for the public training application form</div>
-        </div>
-        <span class="badge" id="application-intake-status-badge">Loading</span>
-      </div>
-      <div class="card-body">
-        <div class="form-grid" style="grid-template-columns:1fr 1fr;">
-          <div class="form-group">
-            <label class="form-label" for="applicationIntakeMode">Intake mode</label>
-            <select class="form-select" id="applicationIntakeMode">
-              <option value="auto">Automatic deadline</option>
-              <option value="open">Force open</option>
-              <option value="closed">Closed</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="applicationIntakeDeadline">Deadline (WAT / Nigeria)</label>
-            <input class="form-input" id="applicationIntakeDeadline" type="datetime-local">
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="applicationIntakeClosedMessage">Message shown when applications are closed</label>
-          <textarea class="form-input" id="applicationIntakeClosedMessage" rows="3" maxlength="500"></textarea>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;">
-          <div id="applicationIntakeHelp" style="font-size:12px;color:var(--grey);line-height:1.55;"></div>
-          <button class="btn btn-primary" type="button" id="saveApplicationIntakeSettings" onclick="saveApplicationIntakeSettings()">Save application controls</button>
-        </div>
-        <div id="applicationIntakeSaveStatus" style="margin-top:10px;font-size:12px;"></div>
-      </div>
-    </div>
 
     <div class="card" id="staff-participant-scores-card" style="margin-top:22px;">
       <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
@@ -809,7 +977,7 @@ tbody tr:last-child td{border:none;}
       <div class="page-header">
         <span class="page-tag">Certification</span>
         <h1 class="page-title">Certificates</h1>
-        <p class="page-sub">Generate & download official IESS certificates</p>
+        <p class="page-sub">Create verifiable AEE Foundation × IESS partner certificates</p>
       </div>
       <div class="certificate-layout" style="display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start;">
         <div>
@@ -818,7 +986,8 @@ tbody tr:last-child td{border:none;}
             <div class="card-body">
               <div class="form-group">
                 <label class="form-label">Participant Name</label>
-                <input type="text" class="form-input" id="cName" placeholder="Full name on certificate" oninput="updatePreview()">
+                <input type="text" class="form-input" id="cName" list="certParticipantList" autocomplete="off" placeholder="Select participant or enter full name" oninput="clearCertSavedGradeOverride();updatePreview()">
+                <datalist id="certParticipantList"></datalist>
               </div>
               <div class="form-group">
                 <label class="form-label">Certificate Number</label>
@@ -826,17 +995,19 @@ tbody tr:last-child td{border:none;}
               </div>
               <div class="form-grid">
                 <div class="form-group">
-                  <label class="form-label">Grade</label>
-                  <select class="form-select" id="cGrade" onchange="updatePreview()">
-                    <option>Distinction</option><option>Merit</option>
-                    <option>Pass</option><option>Participation</option>
-                  </select>
+                  <label class="form-label">Certificate Ranking</label>
+                  <div class="cert-ranking-box" id="certRankingBox">
+                    <div class="cert-ranking-title warn" id="certRankingText">Select a participant</div>
+                    <div class="cert-ranking-detail" id="certRankingDetail">Calculated from saved total result</div>
+                  </div>
                 </div>
                 <div class="form-group">
                   <label class="form-label">Date</label>
                   <input type="date" class="form-input" id="cDate" value="2026-06-07" oninput="updatePreview()">
                 </div>
               </div>
+              <input type="hidden" id="cGrade" value="">
+              <div class="cert-ranking-note">The ranking is locked to the participant's verified assessment performance. All assessments must be complete; incomplete or below-pass results cannot issue a certificate.</div>
               <button class="btn btn-gold" style="width:100%;padding:13px;font-size:14px;margin-bottom:10px;" onclick="downloadCert()">📥 Download Certificate PDF</button>
               <button class="btn btn-primary" style="width:100%;padding:13px;font-size:14px;" onclick="issueCert()">✅ Issue & Save Certificate</button>
             </div>
@@ -844,7 +1015,7 @@ tbody tr:last-child td{border:none;}
           <div class="card">
             <div class="card-header"><div class="card-title">Issued Certificates</div><span class="badge badge-green" id="certCount">0 issued</span></div>
             <div class="card-body" style="padding:0;max-height:400px;overflow-y:auto;">
-              <table><thead><tr><th>Cert No.</th><th>Name</th><th>Grade</th><th>Send</th><th>Del</th></tr></thead>
+              <table><thead><tr><th>Cert No.</th><th>Name</th><th>Ranking</th><th>Send</th><th>Del</th></tr></thead>
               <tbody id="certList"></tbody></table>
             </div>
           </div>
@@ -857,6 +1028,90 @@ tbody tr:last-child td{border:none;}
                                       <!-- A4 LANDSCAPE CERTIFICATE -->
               <div id="cert-print-area">
               <div class="cert-a4" id="certPreview">
+                <div class="cv2" aria-label="AEE Foundation and IESS partner certificate">
+                  <div class="cv2-arc cv2-arc-a"></div>
+                  <div class="cv2-arc cv2-arc-b"></div>
+                  <div class="cv2-frame-outer"></div>
+                  <div class="cv2-frame-inner"></div>
+                  <div class="cv2-spine-l"></div>
+                  <div class="cv2-spine-r"></div>
+                  <div class="cv2-corner-star tl">✦</div>
+                  <div class="cv2-corner-star tr">✦</div>
+                  <div class="cv2-corner-star bl">✦</div>
+                  <div class="cv2-corner-star br">✦</div>
+                  <div class="cv2-content">
+                    <div class="cv2-header">
+                      <div class="cv2-partner">
+                        <div class="cv2-logo-shell">
+                          <img src="assets/aee-foundation.png" alt="AEE Foundation logo">
+                        </div>
+                        <div>
+                          <div class="cv2-partner-label">Programme Partner</div>
+                          <div class="cv2-partner-name">AEE Foundation</div>
+                          <div class="cv2-partner-note">Energy education · Global impact</div>
+                        </div>
+                      </div>
+                      <div class="cv2-partner-pill">
+                        <div class="cv2-partner-mark">A×I</div>
+                        <span>In partnership</span>
+                      </div>
+                      <div class="cv2-partner">
+                        <div class="cv2-logo-shell">
+                          <img src="assets/iess-logo-new.png" alt="Integrated Energy and Smart Systems Ltd logo">
+                        </div>
+                        <div>
+                          <div class="cv2-partner-label">Training Provider</div>
+                          <div class="cv2-partner-name">Integrated Energy &amp;<br>Smart Systems Ltd</div>
+                          <div class="cv2-partner-note">Reliable power · Smart security</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cv2-award">
+                      <div class="cv2-eyebrow">AEE Foundation × IESS · Partner Training Programme · 2026</div>
+                      <div class="cv2-title">Certificate</div>
+                      <div class="cv2-title-sub">Of Professional Completion</div>
+                      <div class="cv2-ornament"><span></span><i>◆</i><span></span></div>
+                      <div class="cv2-presented">This certificate is proudly presented to</div>
+                      <div class="cv2-recipient" id="cert-v2-name">Participant Full Name</div>
+                      <div class="cv2-name-rule"><span></span><i></i><span></span></div>
+                      <div class="cv2-description">
+                        for successfully completing the <strong>AEE Foundation–IESS Solar PV Partner Training Programme — Cohort 1</strong>,
+                        an intensive professional programme covering solar system design, load analysis, component sizing,
+                        installation and commissioning, and solar business development.
+                      </div>
+                      <div class="cv2-award-row">
+                        <div class="cv2-grade grade-distinction" id="cert-v2-grade">Distinction</div>
+                        <div class="cv2-award-label" id="cert-v2-score">Assessment verification pending</div>
+                      </div>
+                    </div>
+
+                    <div class="cv2-footer">
+                      <div class="cv2-signature">
+                        <img src="assets/lead-trainer-signature.png" alt="Signature of Engr. Muazu Muhammed Ogirima">
+                        <div class="cv2-signature-line"></div>
+                        <div class="cv2-signature-name">Engr. Muazu Muhammed Ogirima</div>
+                        <div class="cv2-signature-role">Lead Trainer &amp; Principal Engineer</div>
+                        <div class="cv2-signature-reg">COREN Reg. No. 80576 · NSE Member</div>
+                      </div>
+                      <div class="cv2-meta">
+                        <div class="cv2-meta-label">Certificate ID</div>
+                        <div class="cv2-meta-value" id="cert-v2-num">IESS/2026/001</div>
+                        <div class="cv2-meta-date" id="cert-v2-date">7th June 2026</div>
+                      </div>
+                      <div class="cv2-verify">
+                        <div class="cv2-qr-box">
+                          <img id="cert-verify-qr-v2" alt="Scan to verify certificate">
+                        </div>
+                        <div class="cv2-verify-copy">
+                          <strong>Scan to verify</strong>
+                          <span>Authenticity and award status</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="cv2-legal">This certificate is a verifiable record of completion · AEE Foundation in partnership with IESS Ltd</div>
+                  </div>
+                </div>
                 <div class="cert-corner cert-corner-tl"></div>
                 <div class="cert-corner cert-corner-tr"></div>
                 <div class="cert-corner cert-corner-bl"></div>
@@ -879,7 +1134,7 @@ tbody tr:last-child td{border:none;}
                   <div class="cert-recipient" id="prev-name">Participant Full Name</div>
                   <div class="cert-desc">
                     has successfully completed the <strong>IESS Free Solar PV Training Programme — Cohort 1</strong>.
-                    A 4-week intensive online programme covering Solar System Design, Load Analysis,
+                    An intensive online programme covering Solar System Design, Load Analysis,
                     Component Sizing, Installation & Commissioning, and Solar Business Skills.
                     <strong>Beginner to Intermediate Level.</strong>
                   </div>
@@ -991,7 +1246,7 @@ tbody tr:last-child td{border:none;}
           </div>
           <div class="card-body">
             <div style="font-size:11px;color:#666;margin-bottom:8px;padding:8px;background:#fff8e1;border-radius:6px;border-left:3px solid #f59e0b;">
-              💡 <strong>Tip:</strong> Enter the hours an appliance is powered, then set its <strong>Duty Cycle</strong> to the percentage of that time it draws full rated power. Use 50% for a typical fridge, 60–80% for an AC, and 100% for continuous loads. Tick <strong>"Surge"</strong> for motor-driven appliances (AC, Pump, Fridge, Freezer, Washing Machine) because they need 3× startup power.
+              💡 <strong>Tip:</strong> Tick <strong>"Surge"</strong> for motor-driven appliances (AC, Pump, Fridge, Freezer, Washing Machine) — they need 3× extra startup power.
             </div>
             <div style="overflow-x:auto;">
             <table style="width:100%;font-size:12px;">
@@ -1000,7 +1255,6 @@ tbody tr:last-child td{border:none;}
                 <th style="padding:6px;text-align:center;">Watts</th>
                 <th style="padding:6px;text-align:center;">Qty</th>
                 <th style="padding:6px;text-align:center;">Hrs/Day</th>
-                <th style="padding:6px;text-align:center;" title="Average percentage of the powered hours during which the appliance draws its rated watts">Duty %</th>
                 <th style="padding:6px;text-align:center;">Surge</th>
                 <th style="padding:6px;text-align:right;">Wh/Day</th>
                 <th style="padding:6px;"></th>
@@ -1115,10 +1369,10 @@ tbody tr:last-child td{border:none;}
                   <input type="number" id="inverterEfficiencyPct" value="90" min="80" max="98" step="1" onchange="calcSolar()" style="padding:7px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;">
                 </label>
                 <label style="display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--text-2);">DC Cable Run (m)
-                  <input type="number" id="dcCableRunM" value="0" min="0" max="500" step="1" onchange="calcSolar()" style="padding:7px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;">
+                  <input type="number" id="dcCableRunM" value="30" min="1" max="500" step="1" onchange="calcSolar()" style="padding:7px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;">
                 </label>
                 <label style="display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--text-2);">AC Cable Run (m)
-                  <input type="number" id="acCableRunM" value="0" min="0" max="500" step="1" onchange="calcSolar()" style="padding:7px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;">
+                  <input type="number" id="acCableRunM" value="15" min="1" max="500" step="1" onchange="calcSolar()" style="padding:7px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:13px;">
                 </label>
               </div>
             </div>
@@ -1488,7 +1742,7 @@ const firebaseConfig = {
 window.IESS_DB = (function(){
   const KEYS = ['iess_certs','iess_att','iess_invoices','iess_invoices_trash',
                 'iess_quiz_results','iess_activity_log','iess_extra_participants',
-         'iess_market_prices','iess_application_settings'];
+                'iess_market_prices'];
   
   // ═══════════════════════════════════════════════════════════
   // HARDCODED FIREBASE CONFIG — IESS Platform Production
@@ -1555,49 +1809,6 @@ window.IESS_DB = (function(){
     updateListeners.push(cb);
     return () => { updateListeners = updateListeners.filter(f => f !== cb); };
   }
-
-  function quizResultKey(result){
-    return String(result.userEmail||'').trim().toLowerCase()+'|'+String(result.quizId||'');
-  }
-
-  function mergeQuizResultLists(...lists){
-    const merged=new Map();
-    lists.flat().forEach(result=>{
-      if(!result || !result.userEmail || !result.quizId) return;
-      const key=quizResultKey(result);
-      const current=merged.get(key);
-      const currentTime=Date.parse(current?.timestamp||'')||0;
-      const incomingTime=Date.parse(result.timestamp||'')||0;
-      if(!current || incomingTime>=currentTime) merged.set(key,result);
-    });
-    return [...merged.values()].sort((a,b)=>
-      (Date.parse(b.timestamp||'')||0)-(Date.parse(a.timestamp||'')||0)
-    );
-  }
-
-  function quizResultDocumentId(result){
-    const email=String(result.userEmail||'').trim().toLowerCase().replace(/[^a-z0-9]/g,'_');
-    const quiz=String(result.quizId||'quiz').replace(/[^a-z0-9_-]/gi,'_');
-    return 'quiz_result_'+email+'_'+quiz;
-  }
-
-  async function saveQuizResultCloud(result){
-    if(!db || !window.firebaseSDK){
-      const state=await tryConnect();
-      if(!state.ok) throw new Error('Cloud score storage is unavailable.');
-    }
-    const {doc,setDoc,serverTimestamp}=window.firebaseSDK;
-    await setDoc(
-      doc(db,'iess_data',quizResultDocumentId(result)),
-      {
-        type:'quiz_result',
-        ...result,
-        updatedAt:serverTimestamp()
-      },
-      {merge:true}
-    );
-    return true;
-  }
   
   // ── Async Firestore operations ──
   async function _remoteSet(key, value){
@@ -1640,38 +1851,36 @@ window.IESS_DB = (function(){
       connected = true;
       console.log('[IESS_DB] ✓ Firebase connected, project:', cfg.projectId);
       
-      // Subscribe only to the known settings/data documents. Listening to the
-      // whole collection consumes the Firestore quota through large evidence images.
-      const { doc: firestoreDoc, onSnapshot } = window.firebaseSDK;
-      for(const key of KEYS){
-        const docUnsub = onSnapshot(
-          firestoreDoc(db,'iess_data',key),
-          (snap) => {
-            if(!snap.exists()){
-              if(localStorage.getItem(key)!==null){
-                localStorage.removeItem(key);
-                updateListeners.forEach(cb => { try{ cb(key); }catch(e){} });
-              }
-              return;
-            }
-            let incoming = snap.data()?.value;
-            if(typeof incoming !== 'string') return;
-            if(key==='iess_quiz_results'){
-              let legacy=[];
-              try{ legacy=JSON.parse(incoming||'[]'); }catch(e){}
-              let current=[];
-              try{ current=JSON.parse(localStorage.getItem(key)||'[]'); }catch(e){}
-              incoming=JSON.stringify(mergeQuizResultLists(current,legacy));
-            }
-            if(localStorage.getItem(key)!==incoming){
-              localStorage.setItem(key,incoming);
+      // Subscribe to all data keys for real-time sync
+      const { collection, onSnapshot } = window.firebaseSDK;
+      const unsub = onSnapshot(collection(db, 'iess_data'), (snap) => {
+        snap.docChanges().forEach(change => {
+          const key = change.doc.id;
+          if(!KEYS.includes(key)) return;
+          const data = change.doc.data();
+          if(change.type === 'removed'){
+            const cur = localStorage.getItem(key);
+            if(cur !== null){
+              localStorage.removeItem(key);
               updateListeners.forEach(cb => { try{ cb(key); }catch(e){} });
             }
-          },
-          (err) => console.warn('[IESS_DB] Document listener error for '+key+':', err.message)
-        );
-        unsubFns.push(docUnsub);
-      }
+          } else {
+            // 'added' or 'modified'
+            const incoming = data?.value;
+            if(typeof incoming !== 'string') return;
+            const cur = localStorage.getItem(key);
+            if(cur !== incoming){
+              localStorage.setItem(key, incoming);
+              console.log('[IESS_DB] ⇣ synced from remote: '+key);
+              updateListeners.forEach(cb => { try{ cb(key); }catch(e){} });
+            }
+          }
+        });
+      }, (err) => {
+        console.warn('[IESS_DB] Snapshot listener error:', err.message);
+        connected = false;
+      });
+      unsubFns.push(unsub);
       
       return { ok: true };
     }catch(e){
@@ -1746,24 +1955,6 @@ window.IESS_DB = (function(){
       error=>callback([],error)
     );
   }
-
-  async function getApprovedApplications(email){
-    if(!email) return [];
-    if(!db || !window.firebaseSDK){
-      await tryConnect();
-    }
-    if(!db || !window.firebaseSDK) throw new Error('Cloud participant register is unavailable.');
-    const { collection, query, where, getDocs } = window.firebaseSDK;
-    const snap = await getDocs(
-      query(
-        collection(db,'iess_data'),
-        where('email','==',String(email).trim().toLowerCase())
-      )
-    );
-    return snap.docs
-      .map(item=>({id:item.id,...item.data()}))
-      .filter(item=>item.type==='enrollment_application' && item.status==='Approved');
-  }
   
   // ── Status check ──
   function status(){
@@ -1782,7 +1973,6 @@ window.IESS_DB = (function(){
     loadConfig, saveConfig,
     migrateLocalToRemote,
     saveApplication, updateApplication, deleteApplication, subscribeApplications,
-    getApprovedApplications, saveQuizResultCloud,
     authClient: () => auth,
     status,
     KEYS
@@ -2038,58 +2228,6 @@ let enrollmentUnsubscribe = null;
 let enrollmentFeedError = '';
 let currentPage = 1;
 const PER_PAGE = 50;
-const APPROVED_LOGIN_OVERRIDES = [
-  {
-    id: 2001,
-    name: "Nsidibe Michael Etim",
-    email: "nsidibemetim@gmail.com",
-    country: "Nigeria",
-    status: "Approved",
-    emailSent: "Yes",
-    attendance: [false, false, false, false]
-  },
-  {
-    id: 2002,
-    name: "Daniel Gyimah Yeboah",
-    email: "dankwakuyeboah27@gmail.com",
-    country: "Ghana",
-    status: "Approved",
-    emailSent: "Yes",
-    attendance: [false, false, false, false]
-  },
-  {
-    id: 2003,
-    name: "Idaraobong Sunday Jumbo",
-    email: "jumboidaraobong@gmail.com",
-    country: "Nigeria",
-    status: "Approved",
-    emailSent: "Yes",
-    attendance: [false, false, false, false]
-  },
-  {
-    id: 2004,
-    name: "Sufiyan Omeiza Saeed",
-    email: "saeedsufiyan76@gmail.com",
-    country: "Nigeria",
-    status: "Approved",
-    emailSent: "Yes",
-    attendance: [false, false, false, false]
-  },
-  {
-    id: 2005,
-    name: "Sannih",
-    email: "sannih416@gmail.com",
-    country: "Nigeria",
-    status: "Approved",
-    emailSent: "No",
-    attendance: [false, false, false, false]
-  }
-];
-APPROVED_LOGIN_OVERRIDES.forEach(participant=>{
-  if(!ALL_PARTICIPANTS.some(item=>normalizedParticipantEmail(item.email)===normalizedParticipantEmail(participant.email))){
-    ALL_PARTICIPANTS.push({...participant});
-  }
-});
 let filteredList = [...ALL_PARTICIPANTS];
 let attFiltered = [...ALL_PARTICIPANTS];
 
@@ -2248,32 +2386,15 @@ function generateParticipantPIN(email, name){
 
 let PARTICIPANT_SESSION = null;
 
-async function doParticipantLogin(){
+function doParticipantLogin(){
   const emailInput = document.getElementById('pEmailInput').value.toLowerCase().trim();
   const pinInput = document.getElementById('pPinInput').value.toLowerCase().trim();
   const errEl = document.getElementById('pLoginErr');
-  const loginBtn = document.getElementById('participantLoginBtn');
   
   if(!emailInput || !pinInput){
     errEl.textContent = '❌ Please enter both your email and PIN.';
     errEl.style.display = 'block';
     return;
-  }
-
-  if(loginBtn){
-    loginBtn.disabled = true;
-    loginBtn.textContent = 'Checking approved register…';
-  }
-  errEl.style.display = 'none';
-  try{
-    await syncApprovedParticipantsFromCloud(emailInput);
-  }catch(error){
-    console.warn('Approved participant register refresh failed:', error);
-  }finally{
-    if(loginBtn){
-      loginBtn.disabled = false;
-      loginBtn.textContent = 'START MY QUIZ →';
-    }
   }
   
   // Find participant by email
@@ -2282,7 +2403,7 @@ async function doParticipantLogin(){
   );
   
   if(!participant){
-    errEl.textContent = '❌ Email not found in the approved participant register. Use the exact email in your approved application.';
+    errEl.textContent = '❌ Email not found in Cohort 1 list. Please use the email you registered with.';
     errEl.style.display = 'block';
     document.getElementById('pPinInput').value = '';
     return;
@@ -2347,7 +2468,7 @@ function showParticipantPortal(){
   // Build portal UI
   const results = loadQuizResults();
   const myResults = results.filter(r =>
-    normalizedParticipantEmail(r.userEmail) === normalizedParticipantEmail(PARTICIPANT_SESSION.email) &&
+    r.userEmail === PARTICIPANT_SESSION.email &&
     ASSESSMENT_QUIZ_IDS.includes(r.quizId)
   );
   
@@ -2372,6 +2493,12 @@ function showParticipantPortal(){
   });
   const overallScore = weightCompleted > 0 ? Math.round(weightedSumOfScores / weightCompleted) : 0;
   const cumulativePct = Math.round(cumulativeEarned); // out of 100
+  const allAssessmentsComplete = ASSESSMENT_QUIZ_IDS.every(id=>myResults.some(result=>result.quizId===id));
+  const certificateScore = Math.round(cumulativeEarned*10)/10;
+  const certificateGrade = allAssessmentsComplete ? certificateGradeFromScore(certificateScore) : '';
+  const certificateGradeTrack = certificateGrade
+    ? (certificateGrade==='Distinction'?'🏆 Distinction':certificateGrade==='Merit'?'🥈 Merit':'🥉 Pass')
+    : allAssessmentsComplete?'⚠️ Below Pass':'⏳ Pending';
   
   portal.innerHTML = '<div style="position:sticky;top:0;background:linear-gradient(135deg,#1e1b4b,#0f0a1f);padding:16px 24px;border-bottom:2px solid #8b5cf6;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;z-index:10;">'+
       '<div style="display:flex;align-items:center;gap:14px;">'+
@@ -2407,8 +2534,8 @@ function showParticipantPortal(){
         '</div>'+
         '<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:18px;">'+
           '<div style="font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px;">Grade Track</div>'+
-          '<div style="font-size:16px;font-weight:700;color:#fff;margin-top:8px;">'+(weightCompleted>0?(overallScore>=80?'🏆 Distinction':overallScore>=65?'🥈 Merit':overallScore>=50?'🥉 Pass':'⚠️ At Risk'):'Not Started')+'</div>'+
-          '<div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">Certificate Grade</div>'+
+          '<div style="font-size:16px;font-weight:700;color:#fff;margin-top:8px;">'+(weightCompleted>0?certificateGradeTrack:'Not Started')+'</div>'+
+          '<div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">Certificate Ranking</div>'+
         '</div>'+
       '</div>'+
       
@@ -2713,7 +2840,7 @@ function sp(id,el){
     renderApplications();
   }
   if(id==='attendance') renderAttendance();
-  if(id==='certificates') renderCertList();
+  if(id==='certificates'){ renderCertList(); updatePreview(); }
   if(id==='analytics') {
     renderAnalytics();
     setTimeout(renderAnalytics, 100); // Double-tap to ensure rendering
@@ -2735,98 +2862,13 @@ function sp(id,el){
 function toggleSB(){document.getElementById('sidebar').classList.toggle('open');}
 function closeSB(){document.getElementById('sidebar').classList.remove('open');}
 
-const DEFAULT_APPLICATION_INTAKE_SETTINGS={
-  mode:'auto',
-  deadlineWat:'2026-11-11T23:59',
-  deadlineIso:'2026-11-11T23:59:59+01:00',
-  closedMessage:'Applications for this IESS training cohort are now closed. Follow IESS @IESmartSystems for information about future training opportunities.'
-};
-
-function loadApplicationIntakeSettings(){
-  try{
-    const saved=JSON.parse(IESS_DB.get('iess_application_settings')||'null');
-    return {...DEFAULT_APPLICATION_INTAKE_SETTINGS,...(saved||{})};
-  }catch(e){
-    return {...DEFAULT_APPLICATION_INTAKE_SETTINGS};
-  }
-}
-
-function applicationIntakeIsOpen(settings){
-  if(settings.mode==='open') return true;
-  if(settings.mode==='closed') return false;
-  const deadline=Date.parse(settings.deadlineIso||'');
-  return Number.isFinite(deadline) && Date.now()<deadline;
-}
-
-function renderApplicationIntakeControl(){
-  const card=document.getElementById('application-intake-card');
-  if(!card) return;
-  const isCeo=currentUser?.roleCode==='chairman';
-  card.style.display=isCeo?'block':'none';
-  if(!isCeo) return;
-
-  const settings=loadApplicationIntakeSettings();
-  const mode=document.getElementById('applicationIntakeMode');
-  const deadline=document.getElementById('applicationIntakeDeadline');
-  const closedMessage=document.getElementById('applicationIntakeClosedMessage');
-  const badge=document.getElementById('application-intake-status-badge');
-  const help=document.getElementById('applicationIntakeHelp');
-  if(mode) mode.value=settings.mode;
-  if(deadline) deadline.value=settings.deadlineWat;
-  if(closedMessage) closedMessage.value=settings.closedMessage;
-
-  const open=applicationIntakeIsOpen(settings);
-  if(badge){
-    badge.textContent=open?'OPEN':'CLOSED';
-    badge.className='badge '+(open?'badge-green':'badge-red');
-  }
-  if(help){
-    help.textContent=open
-      ? 'The public application form is currently accepting submissions.'
-      : 'The public application form is currently closed. Existing applications remain available for review.';
-  }
-}
-
-function saveApplicationIntakeSettings(){
-  if(currentUser?.roleCode!=='chairman'){
-    alert('Only the Chairman/MD can change application intake settings.');
-    return;
-  }
-  const mode=document.getElementById('applicationIntakeMode')?.value||'auto';
-  const deadlineWat=document.getElementById('applicationIntakeDeadline')?.value||'';
-  const closedMessage=document.getElementById('applicationIntakeClosedMessage')?.value.trim()||'';
-  const status=document.getElementById('applicationIntakeSaveStatus');
-  if(mode==='auto' && !deadlineWat){
-    if(status) status.textContent='Choose a deadline when using automatic closing.';
-    return;
-  }
-  const deadlineIso=deadlineWat?new Date(deadlineWat+':00+01:00').toISOString():'';
-  const settings={
-    mode,
-    deadlineWat,
-    deadlineIso,
-    closedMessage:closedMessage||DEFAULT_APPLICATION_INTAKE_SETTINGS.closedMessage,
-    updatedAt:new Date().toISOString(),
-    updatedBy:currentUser?.email||currentUser?.name||'Chairman/MD'
-  };
-  IESS_DB.set('iess_application_settings',JSON.stringify(settings));
-  if(status){
-    status.textContent=applicationIntakeIsOpen(settings)
-      ? 'Saved. The public application form is now OPEN.'
-      : 'Saved. The public application form is now CLOSED.';
-    status.style.color=applicationIntakeIsOpen(settings)?'#059669':'#dc2626';
-  }
-  logActivity('APPLICATION INTAKE UPDATED',mode.toUpperCase()+' · Deadline: '+(deadlineWat||'none'),'warning');
-  renderApplicationIntakeControl();
-}
-
 function renderStaffParticipantScores(){
   const body = document.getElementById('staff-participant-score-summary');
   const countBadge = document.getElementById('staff-participant-score-count');
   if(!body || !countBadge) return;
 
   const results = loadQuizResults().filter(r =>
-    (!r.userRole || r.userRole === 'Participant') &&
+    r.userRole === 'Participant' &&
     ASSESSMENT_QUIZ_IDS.includes(r.quizId)
   );
 
@@ -2841,13 +2883,16 @@ function renderStaffParticipantScores(){
         scores: {},
         weighted: 0,
         completedWeight: 0,
+        disqualified: false,
         lastAttempt: null
       });
     }
     const entry = participants.get(key);
     entry.scores[result.quizId] = result;
-    entry.weighted += (Number(result.score) || 0) * (Number(result.weight) || 0) / 100;
-    entry.completedWeight += Number(result.weight) || 0;
+    const assessmentWeight=Number(result.weight)||CERTIFICATE_ASSESSMENT_WEIGHTS[result.quizId]||0;
+    entry.weighted += (Number(result.score) || 0) * assessmentWeight / 100;
+    entry.completedWeight += assessmentWeight;
+    if(result.disqualified) entry.disqualified=true;
     const stamp = new Date(result.timestamp);
     if(!entry.lastAttempt || stamp > entry.lastAttempt) entry.lastAttempt = stamp;
   });
@@ -2877,11 +2922,15 @@ function renderStaffParticipantScores(){
         '<th style="padding:10px 9px;text-align:center;">Session 3</th>'+
         '<th style="padding:10px 9px;text-align:center;">Final</th>'+
         '<th style="padding:10px 9px;text-align:center;">Weighted</th>'+
+        '<th style="padding:10px 9px;text-align:center;">Ranking</th>'+
         '<th style="padding:10px 9px;">Last Saved</th>'+
       '</tr></thead>'+
       '<tbody>'+
         rows.map(entry => {
           const weighted = Math.round(entry.weighted * 10) / 10;
+          const completedCount=ASSESSMENT_QUIZ_IDS.filter(id=>!!entry.scores[id]).length;
+          const ranking=entry.disqualified?'Not eligible':completedCount<ASSESSMENT_QUIZ_IDS.length?'Incomplete':certificateGradeFromScore(weighted)||'Below Pass';
+          const rankingColor=ranking==='Distinction'?'#c87d2a':ranking==='Merit'?'#059669':ranking==='Pass'?'#3b82f6':ranking==='Incomplete'?'#9a6700':'#dc2626';
           const last = entry.lastAttempt ? entry.lastAttempt.toLocaleString() : '—';
           return '<tr style="border-bottom:1px solid #e8eef0;">'+
             '<td style="padding:10px 12px;"><div style="font-weight:700;">'+entry.name+'</div><div style="font-size:10px;color:#78909c;">'+entry.email+'</div></td>'+
@@ -2889,7 +2938,8 @@ function renderStaffParticipantScores(){
             scoreCell(entry.scores.design)+
             scoreCell(entry.scores.business)+
             scoreCell(entry.scores.final3)+
-            '<td style="padding:10px 9px;text-align:center;font-weight:800;color:var(--green);">'+weighted.toFixed(1)+'/100</td>'+
+            '<td style="padding:10px 9px;text-align:center;font-weight:800;color:var(--green);">'+weighted.toFixed(1)+'%</td>'+
+            '<td style="padding:10px 9px;text-align:center;"><span style="display:inline-block;padding:3px 8px;border-radius:10px;background:'+rankingColor+';color:#fff;font-size:10px;font-weight:800;white-space:nowrap;">'+ranking+'</span><div style="font-size:9px;color:#78909c;margin-top:3px;">'+completedCount+'/4 assessed</div></td>'+
             '<td style="padding:10px 9px;font-size:10px;color:#607d8b;">'+last+'</td>'+
           '</tr>';
         }).join('')+
@@ -2914,7 +2964,6 @@ function initPlatform(){
     attFiltered=ALL_PARTICIPANTS.slice();
   }catch(e){}
   renderDashboard();
-  try{ renderApplicationIntakeControl(); }catch(e){console.error('renderApplicationIntakeControl err:',e);}
   renderParticipants();
   renderAttendance();
   renderCertList();
@@ -2950,16 +2999,6 @@ function initPlatform(){
   }catch(e){}
   setTimeout(calcSolar, 100);
   try{ updatePreview(); }catch(e){ console.warn('updatePreview failed (non-fatal):', e.message); }
-  syncApprovedParticipantsFromCloud().then(()=>{
-    if(!currentUser) return;
-    filteredList=ALL_PARTICIPANTS.slice();
-    attFiltered=ALL_PARTICIPANTS.slice();
-    renderParticipants();
-    renderAttendance();
-    renderDashboard();
-    renderAnalytics();
-    if(document.getElementById('page-applications')?.classList.contains('active')) renderApplications();
-  }).catch(error=>console.warn('Approved participant sync failed:',error));
 }
 
 // ═══ DASHBOARD ═══
@@ -3354,47 +3393,6 @@ async function setSocialVerification(status){
   }
 }
 
-function buildApprovalEmailDraft(app,id){
-  const whatsappLink='https://chat.whatsapp.com/G0TCd8e0GkaFjOIWm6PYzJ?s=cl&p=i&mlu=4&ilr=4&iam=2';
-  return 'Dear '+(app.firstName||'Participant')+',\n\n'+
-    'Congratulations! Your application ('+id+') for the IESS Practical Solar Training Programme has been approved.\n\n'+
-    'Training details:\n'+
-    '• Dates: 12–14 November 2026\n'+
-    '• Time: 8:00 PM – 9:30 PM West Africa Time (Nigeria)\n'+
-    '• Each session: 1 hour of training, 20 minutes of questions and answers, and 10 minutes for the quiz\n\n'+
-    'Please join the official IESS training WhatsApp group now for joining links, reminders and further communication:\n'+
-    whatsappLink+'\n\n'+
-    'Participant dashboard and post-session quizzes:\n'+
-    'https://iess-platform.vercel.app/portal\n\n'+
-    'We look forward to welcoming you to the training.\n\n'+
-    'Kind regards,\n'+
-    'IESS Training Team\n'+
-    'Integrated Energy & Smart Systems Ltd';
-}
-
-async function sendApprovalEmailAutomatically(app,id){
-  const firebaseUser=IESS_DB.authClient()?.currentUser;
-  if(!firebaseUser) throw new Error('Your staff login session is not ready. Sign in again and retry.');
-  const idToken=await firebaseUser.getIdToken();
-  const response=await fetch('/api/send-approval-email',{
-    method:'POST',
-    headers:{
-      'Content-Type':'application/json',
-      'Authorization':'Bearer '+idToken
-    },
-    body:JSON.stringify({
-      recipient:app.email,
-      applicationId:id,
-      firstName:app.firstName||'Participant'
-    })
-  });
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok || !result.ok){
-    throw new Error(result.error||('Automatic email failed with HTTP '+response.status+'.'));
-  }
-  return result;
-}
-
 function openApplicationEmail(id){
   const app=findApplication(id);
   if(!app || app.status!=='Approved'){
@@ -3407,8 +3405,14 @@ function openApplicationEmail(id){
   }
   document.getElementById('emailApplicationId').value=id;
   document.getElementById('emailApplicant').value=app.email||'';
-  document.getElementById('emailSubject').value='Congratulations — Your IESS Solar Training Application Is Approved';
-  document.getElementById('emailBody').value=buildApprovalEmailDraft(app,id);
+  document.getElementById('emailSubject').value='IESS Solar Training Application '+id+' — Approved';
+  document.getElementById('emailBody').value=
+    'Dear '+(app.firstName||'Applicant')+',\n\n'+
+    'Congratulations. Your application ('+id+') for IESS Solar Training has been approved for the next stage.\n\n'+
+    'We will now confirm the cohort dates, training schedule and enrolment steps. Please reply to this email if you have any questions.\n\n'+
+    'Kind regards,\n'+
+    (currentUser?.name||'IESS Training Team')+'\n'+
+    'Integrated Energy & Smart Systems Ltd';
   document.getElementById('emailApplicationStatus').textContent='';
   const modal=document.getElementById('applicationEmailModal');
   if(modal) modal.style.display='flex';
@@ -3450,40 +3454,6 @@ async function markApplicationEmailed(){
   }
 }
 
-async function sendApplicationApprovalEmailFromModal(){
-  const id=document.getElementById('emailApplicationId').value;
-  const app=findApplication(id);
-  const status=document.getElementById('emailApplicationStatus');
-  if(!app){
-    if(status) status.textContent='Application could not be found.';
-    return;
-  }
-  if(status) status.textContent='Sending approval email automatically…';
-  try{
-    const sent=await sendApprovalEmailAutomatically(app,id);
-    await IESS_DB.updateApplication(id,{
-      approvalEmailStatus:'Sent',
-      approvalEmailSentAt:new Date().toISOString(),
-      approvalEmailMessageId:sent.messageId||'',
-      lastContactedAt:new Date().toISOString(),
-      lastContactedBy:currentUser?.email||currentUser?.name||'Staff',
-      contactMethod:'Automatic Email'
-    });
-    app.approvalEmailStatus='Sent';
-    const participant=ALL_PARTICIPANTS.find(p=>String(p.email||'').toLowerCase()===String(app.email||'').toLowerCase());
-    if(participant){
-      participant.emailSent='Yes';
-      IESS_DB.set('iess_extra_participants',JSON.stringify(ALL_PARTICIPANTS.filter(p=>Number(p.id)>=1000)));
-    }
-    if(status) status.textContent='Approval email sent successfully to '+app.email+'.';
-    logActivity('APPROVAL EMAIL SENT','Automatic approval email sent to '+app.email+' for '+id,'info');
-    renderApplications();
-  }catch(error){
-    if(status) status.textContent='Automatic email failed: '+error.message;
-    logActivity('APPROVAL EMAIL FAILED','Automatic approval email failed for '+app.email+': '+error.message,'warning');
-  }
-}
-
 async function approveApplication(id){
   if(!requirePermission('approveApplication','approve training applications')) return;
   const app=findApplication(id);
@@ -3493,7 +3463,7 @@ async function approveApplication(id){
     openSocialVerification(id);
     return;
   }
-  if(!confirm('Approve '+app.firstName+' '+app.lastName+', add them to the participant register, and send the congratulatory email automatically?')) return;
+  if(!confirm('Approve '+app.firstName+' '+app.lastName+' and add them to the participant register?')) return;
   try{
     const nextId=Math.max(1000,...ALL_PARTICIPANTS.map(p=>Number(p.id)||0))+1;
     const email=String(app.email||'').toLowerCase();
@@ -3503,14 +3473,8 @@ async function approveApplication(id){
       status:'Approved',
       reviewedBy:currentUser?.name||'Staff',
       reviewedAt:new Date().toISOString(),
-      participantId,
-      approvalEmailStatus:'Pending'
+      participantId
     });
-    app.status='Approved';
-    app.reviewedBy=currentUser?.name||'Staff';
-    app.reviewedAt=new Date().toISOString();
-    app.participantId=participantId;
-    app.approvalEmailStatus='Pending';
     if(!existing){
       const newP={
         id:participantId,
@@ -3538,49 +3502,8 @@ async function approveApplication(id){
       renderAnalytics();
     }
     logActivity('APPLICATION APPROVED','Approved '+app.applicationId+' for '+app.email,'info');
-    let emailSendError='';
-    try{
-      const sent=await sendApprovalEmailAutomatically(app,id);
-      app.approvalEmailStatus='Sent';
-      app.approvalEmailSentAt=new Date().toISOString();
-      app.approvalEmailMessageId=sent.messageId||'';
-      app.lastContactedAt=new Date().toISOString();
-      app.lastContactedBy=currentUser?.email||currentUser?.name||'Staff';
-      app.contactMethod='Automatic Email';
-      const participant=ALL_PARTICIPANTS.find(p=>String(p.email||'').toLowerCase()===email);
-      if(participant){
-        participant.emailSent='Yes';
-        IESS_DB.set('iess_extra_participants',JSON.stringify(ALL_PARTICIPANTS.filter(p=>Number(p.id)>=1000)));
-      }
-      await IESS_DB.updateApplication(id,{
-        approvalEmailStatus:'Sent',
-        approvalEmailSentAt:app.approvalEmailSentAt,
-        approvalEmailMessageId:app.approvalEmailMessageId,
-        lastContactedAt:app.lastContactedAt,
-        lastContactedBy:app.lastContactedBy,
-        contactMethod:'Automatic Email'
-      });
-      logActivity('APPROVAL EMAIL SENT','Automatic approval email sent to '+app.email+' for '+id,'info');
-    }catch(emailError){
-      emailSendError=emailError.message||'Automatic email failed.';
-      app.approvalEmailStatus='Failed';
-      app.approvalEmailError=emailSendError;
-      try{
-        await IESS_DB.updateApplication(id,{
-          approvalEmailStatus:'Failed',
-          approvalEmailError:emailSendError
-        });
-      }catch(e){}
-      logActivity('APPROVAL EMAIL FAILED','Automatic approval email failed for '+app.email+': '+emailSendError,'warning');
-    }
     renderApplications();
-    if(emailSendError){
-      enrollmentFeedError='Application approved, but the automatic email could not be sent. '+emailSendError;
-      renderApplications();
-      openApplicationEmail(id);
-    }else{
-      alert('✓ Application approved and congratulatory email sent to '+app.email+'.');
-    }
+    openApplicationEmail(id);
   }catch(error){
     enrollmentFeedError='Could not approve application: '+error.message;
     renderApplications();
@@ -3695,7 +3618,7 @@ function addParticipant(){
     return;
   }
   
-  const newId=Math.max(1000,...ALL_PARTICIPANTS.map(p=>Number(p.id)||0))+1;
+  const newId=ALL_PARTICIPANTS.length>0?Math.max(...ALL_PARTICIPANTS.map(p=>p.id||0))+1:1;
   const newP={
     id:newId,name,email,country,
     state:state||'—',gender,
@@ -3787,109 +3710,6 @@ function nextPage(){ if(currentPage*PER_PAGE<filteredList.length){ currentPage++
 let attData = JSON.parse(IESS_DB.get('iess_att')||'null') ||
   ALL_PARTICIPANTS.map(p=>([false,false,false,false]));
 
-function normalizedParticipantEmail(value){
-  return String(value||'').trim().toLowerCase();
-}
-
-function participantFromApprovedApplication(app,id){
-  return {
-    id,
-    name:app.name||[app.firstName,app.middleName,app.lastName].filter(Boolean).join(' ')||'Participant',
-    email:normalizedParticipantEmail(app.email),
-    phone:app.phone||'',
-    country:app.country||'—',
-    state:[app.city,app.state].filter(Boolean).join(', ')||'—',
-    gender:app.gender||'Not specified',
-    occupation:app.occupation||'Not specified',
-    knowledge:app.experienceLevel||'Not specified',
-    age:app.ageRange||'Not specified',
-    status:'Approved',
-    emailSent:app.approvalEmailStatus==='Sent'?'Yes':'No',
-    attendance:[false,false,false,false],
-    applicationId:app.applicationId||String(app.id||'').replace(/^iess_application_/,'')
-  };
-}
-
-async function syncApprovedParticipantsFromCloud(emailToFind){
-  let changed=false;
-  let nextId=Math.max(1000,...ALL_PARTICIPANTS.map(p=>Number(p.id)||0));
-  const byEmail=()=>{
-    const map=new Map();
-    ALL_PARTICIPANTS.forEach(p=>{
-      const email=normalizedParticipantEmail(p.email);
-      if(email) map.set(email,p);
-    });
-    return map;
-  };
-
-  const mergeCandidate=(candidate)=>{
-    const email=normalizedParticipantEmail(candidate.email);
-    if(!email) return;
-    let existing=byEmail().get(email);
-    if(!existing){
-      let id=Number(candidate.id)||0;
-      if(!id || id<1000 || ALL_PARTICIPANTS.some(p=>Number(p.id)===id)) id=++nextId;
-      nextId=Math.max(nextId,id);
-      existing={...candidate,id,email};
-      ALL_PARTICIPANTS.push(existing);
-      attData.push(Array.isArray(candidate.attendance)?candidate.attendance:[false,false,false,false]);
-      changed=true;
-      return;
-    }
-    const fields=['name','phone','country','state','gender','occupation','knowledge','age','applicationId'];
-    fields.forEach(field=>{
-      if(candidate[field] && !existing[field]){
-        existing[field]=candidate[field];
-        changed=true;
-      }
-    });
-    const normalized=normalizedParticipantEmail(existing.email);
-    if(existing.email!==normalized){
-      existing.email=normalized;
-      changed=true;
-    }
-    if(candidate.status==='Approved' && existing.status!=='Approved'){
-      existing.status='Approved';
-      changed=true;
-    }
-  };
-
-  try{
-    const extras=JSON.parse(IESS_DB.get('iess_extra_participants')||'[]');
-    extras.forEach(mergeCandidate);
-  }catch(e){
-    console.warn('Saved participant extras could not be read:',e);
-  }
-
-  let approvedApplications=[];
-  const targetEmail=normalizedParticipantEmail(emailToFind);
-  if(targetEmail && !byEmail().has(targetEmail)){
-    try{
-      approvedApplications=await IESS_DB.getApprovedApplications(targetEmail);
-    }catch(error){
-      console.warn('Approved application lookup failed:',error);
-    }
-  }
-  approvedApplications.forEach(app=>{
-    const fallbackId=Math.max(1000,...ALL_PARTICIPANTS.map(p=>Number(p.id)||0))+1;
-    mergeCandidate(participantFromApprovedApplication(app,Number(app.participantId)||fallbackId));
-  });
-
-  const dynamicParticipants=ALL_PARTICIPANTS.filter(p=>Number(p.id)>=1000);
-  const serialized=JSON.stringify(dynamicParticipants);
-  if(changed || IESS_DB.get('iess_extra_participants')!==serialized){
-    IESS_DB.set('iess_extra_participants',serialized);
-  }
-  filteredList=ALL_PARTICIPANTS.slice();
-  attFiltered=ALL_PARTICIPANTS.slice();
-  return {
-    approvedApplications:approvedApplications.length,
-    totalParticipants:ALL_PARTICIPANTS.length,
-    dynamicParticipants:dynamicParticipants.length,
-    changed
-  };
-}
-
 function saveAtt(){ IESS_DB.set('iess_att',JSON.stringify(attData)); }
 
 function filterAtt(q){
@@ -3951,29 +3771,217 @@ function exportCSV(){
 }
 
 // ═══ CERTIFICATES ═══
+let certSavedGradeOverride = null;
+let certSavedScoreOverride = null;
+const CERTIFICATE_ASSESSMENT_IDS = ['equipment','design','business','final3'];
+const CERTIFICATE_ASSESSMENT_WEIGHTS = {equipment:20,design:20,business:20,final3:40};
+
+function normalizeCertificatePerson(value){
+  return String(value||'').trim().replace(/\s+/g,' ').toLowerCase();
+}
+
+function certificateGradeFromScore(score){
+  const value=Number(score);
+  if(!Number.isFinite(value)) return '';
+  if(value>=80) return 'Distinction';
+  if(value>=65) return 'Merit';
+  if(value>=50) return 'Pass';
+  return '';
+}
+
+function summarizeCertificateAssessmentGroup(results){
+  const byQuiz={};
+  let latestStamp=0;
+  let name='Participant';
+  let email='';
+  results.forEach(result=>{
+    if(!CERTIFICATE_ASSESSMENT_IDS.includes(result.quizId)) return;
+    const resultStamp=Date.parse(result.timestamp)||0;
+    const current=byQuiz[result.quizId];
+    if(!current || resultStamp>=(Date.parse(current.timestamp)||0)) byQuiz[result.quizId]=result;
+    if(resultStamp>=latestStamp){
+      latestStamp=resultStamp;
+      name=result.userName||name;
+      email=result.userEmail||email;
+    }
+  });
+
+  let weighted=0;
+  let completedWeight=0;
+  CERTIFICATE_ASSESSMENT_IDS.forEach(id=>{
+    const result=byQuiz[id];
+    if(!result) return;
+    const weight=Number(result.weight)||CERTIFICATE_ASSESSMENT_WEIGHTS[id]||0;
+    weighted+=(Number(result.score)||0)*weight/100;
+    completedWeight+=weight;
+  });
+
+  const completedCount=CERTIFICATE_ASSESSMENT_IDS.filter(id=>!!byQuiz[id]).length;
+  const complete=completedCount===CERTIFICATE_ASSESSMENT_IDS.length;
+  const disqualified=Object.values(byQuiz).some(result=>result.disqualified);
+  const score=Math.round(weighted*10)/10;
+  return {
+    name,email,scores:byQuiz,weighted,completedWeight,completedCount,
+    score,complete,disqualified,
+    grade:(complete&&!disqualified)?certificateGradeFromScore(score):'',
+    latestStamp
+  };
+}
+
+function getCertificateParticipantIndex(){
+  const groups=new Map();
+  loadQuizResults().forEach(result=>{
+    if(!CERTIFICATE_ASSESSMENT_IDS.includes(result.quizId)) return;
+    if(result.userRole && result.userRole!=='Participant') return;
+    const email=String(result.userEmail||'').trim().toLowerCase();
+    const key=email||('name:'+normalizeCertificatePerson(result.userName));
+    if(!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(result);
+  });
+  return [...groups.values()].map(summarizeCertificateAssessmentGroup);
+}
+
+function findCertificateAssessmentResult(person,prebuiltIndex){
+  const query=normalizeCertificatePerson(person);
+  if(!query) return null;
+  const index=prebuiltIndex||getCertificateParticipantIndex();
+  let matches=query.includes('@')
+    ? index.filter(item=>String(item.email||'').toLowerCase()===query)
+    : index.filter(item=>normalizeCertificatePerson(item.name)===query);
+  if(!matches.length){
+    const participant=ALL_PARTICIPANTS.find(item=>
+      normalizeCertificatePerson(item.name)===query ||
+      String(item.email||'').toLowerCase()===query
+    );
+    if(participant){
+      matches=index.filter(item=>String(item.email||'').toLowerCase()===String(participant.email||'').toLowerCase());
+    }
+  }
+  if(!matches.length) return null;
+  matches.sort((a,b)=>
+    Number(b.complete)-Number(a.complete) ||
+    (b.latestStamp||0)-(a.latestStamp||0) ||
+    b.score-a.score
+  );
+  return {...matches[0],ambiguous:matches.length>1,matches:matches.length};
+}
+
+function clearCertSavedGradeOverride(){
+  certSavedGradeOverride=null;
+  certSavedScoreOverride=null;
+}
+
+function refreshCertParticipantList(){
+  const list=document.getElementById('certParticipantList');
+  if(!list) return;
+  list.replaceChildren();
+  getCertificateParticipantIndex()
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .forEach(result=>{
+      const option=document.createElement('option');
+      option.value=result.name;
+      const outcome=result.grade || (result.complete?'Below Pass':'Incomplete');
+      option.label=result.email+' — '+outcome;
+      list.appendChild(option);
+    });
+}
+
+function updateCertificateRankingState(){
+  const name=document.getElementById('cName')?.value?.trim()||'';
+  const result=name?findCertificateAssessmentResult(name):null;
+  const box=document.getElementById('certRankingBox');
+  const title=document.getElementById('certRankingText');
+  const detail=document.getElementById('certRankingDetail');
+  const gradeInput=document.getElementById('cGrade');
+
+  let grade='';
+  let score=result?result.score:null;
+  let boxState='warn';
+  let titleState='warn';
+  let source='none';
+  let titleText='Select a participant';
+  let detailText='Calculated from saved total result';
+
+  if(result && result.grade){
+    grade=result.grade;
+    source='calculated';
+    boxState='ready';
+    titleState='';
+    titleText=result.grade.toUpperCase();
+    detailText='Earned from all completed assessments'+(result.ambiguous?' · multiple matches; use participant email':'');
+  }else if(result && result.disqualified){
+    source='ineligible';
+    boxState='error';
+    titleState='error';
+    titleText='NOT ELIGIBLE';
+    detailText='Assessment disqualification recorded';
+  }else if(result && !result.complete){
+    source='incomplete';
+    boxState='warn';
+    titleState='warn';
+    titleText='RESULTS INCOMPLETE';
+    detailText='Additional assessments are required before ranking is final';
+  }else if(result){
+    source='below-pass';
+    boxState='error';
+    titleState='error';
+    titleText='BELOW PASS';
+    detailText='Assessment requirement not met · certificate not eligible';
+  }else if(certSavedGradeOverride){
+    grade=certSavedGradeOverride;
+    score=certSavedScoreOverride;
+    source='saved';
+    boxState='error';
+    titleState='error';
+    titleText=grade.toUpperCase()+' · UNVERIFIED RECORD';
+    detailText='A verified assessment result is required before this certificate can be generated';
+  }else if(name){
+    boxState='error';
+    titleState='error';
+    titleText='NO TOTAL RESULT';
+    detailText='No saved assessment total matches this participant';
+  }
+
+  if(gradeInput) gradeInput.value=grade;
+  if(box) box.className='cert-ranking-box '+boxState;
+  if(title){
+    title.textContent=titleText;
+    title.className='cert-ranking-title '+titleState;
+  }
+  if(detail) detail.textContent=detailText;
+  return {grade,score,source,result};
+}
+
 function updatePreview(){
   const name=document.getElementById('cName').value||'Participant Full Name';
   const num=document.getElementById('cNum').value||'IESS/2026/001';
-  const grade=document.getElementById('cGrade').value;
   const dateVal=document.getElementById('cDate').value;
-  
-  document.getElementById('prev-name').textContent=name;
-  document.getElementById('prev-num').textContent=num;
-  
-  const gradeEl=document.getElementById('prev-grade');
+  const ranking=updateCertificateRankingState();
+  const grade=ranking.grade||'Pending';
+
+  const nameEl=document.getElementById('cert-v2-name');
+  nameEl.textContent=name;
+  nameEl.style.fontSize=name.length>64?'20px':name.length>52?'23px':name.length>42?'27px':name.length>34?'31px':name.length>26?'35px':'40px';
+  document.getElementById('cert-v2-num').textContent=num;
+
+  const gradeEl=document.getElementById('cert-v2-grade');
   gradeEl.textContent=grade;
-  const gradeColors={Distinction:'background:#C87D2A;color:#fff;',Merit:'background:#1A5C2A;color:#fff;',Pass:'background:#3b82f6;color:#fff;',Participation:'background:#6B7280;color:#fff;'};
-  gradeEl.className='cert-grade-a4';
-  gradeEl.style.cssText=gradeColors[grade]||gradeColors['Distinction'];
-  
+  gradeEl.className='cv2-grade grade-'+(ranking.grade?ranking.grade.toLowerCase():'pending');
+  const scoreEl=document.getElementById('cert-v2-score');
+  if(ranking.grade){
+    scoreEl.textContent='Earned from verified assessment performance';
+  }else{
+    scoreEl.textContent='Assessment verification pending';
+  }
+
   if(dateVal){
     const d=new Date(dateVal);
-    document.getElementById('prev-date').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    document.getElementById('cert-v2-date').textContent=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
   }
-  
+
   // Update verify QR with certificate-specific URL
   const verifyUrl='https://iess-platform.vercel.app/portal/#verify?cert='+encodeURIComponent(num);
-  const qrEl=document.getElementById('cert-verify-qr');
+  const qrEl=document.getElementById('cert-verify-qr-v2');
   if(qrEl && window.QRCode){
     try{
       // Generate at a high native resolution (400x400) so the module grid has
@@ -4015,6 +4023,11 @@ function updatePreview(){
 function downloadCert(){
   const name=document.getElementById('cName').value.trim();
   if(!name){alert('Please enter participant name first');return;}
+  const ranking=updateCertificateRankingState();
+  if(!ranking.grade || ranking.source!=='calculated'){
+    alert('A verified certificate cannot be generated.\n\nThe participant must have a complete assessment result that earns Distinction, Merit, or Pass.');
+    return;
+  }
   logActivity('CERTIFICATE DOWNLOADED','Generated certificate PDF for '+name,'info');
 
   const certEl=document.getElementById('certPreview');
@@ -4028,7 +4041,7 @@ function downloadCert(){
     scale:2,
     useCORS:true,
     allowTaint:true,
-    backgroundColor:'#FFFDF8',
+    backgroundColor:'#FCFAF4',
     logging:false,
     width:certEl.offsetWidth,
     height:certEl.offsetHeight
@@ -4040,7 +4053,7 @@ function downloadCert(){
     // Fill the entire A4 landscape page
     pdf.addImage(imgData,'JPEG',0,0,297,210);
     const safeName=name.replace(/[^a-z0-9]/gi,'_');
-    pdf.save('IESS_Certificate_'+safeName+'.pdf');
+    pdf.save('AEE_IESS_Partner_Certificate_'+safeName+'.pdf');
   }).catch(err=>{
     console.error('Certificate PDF error:',err);
     alert('Failed to generate PDF. Please try again.');
@@ -4052,6 +4065,11 @@ function downloadCert(){
 function printCert(){
   const name=document.getElementById('cName').value.trim();
   if(!name){alert('Please enter participant name first');return;}
+  const ranking=updateCertificateRankingState();
+  if(!ranking.grade || ranking.source!=='calculated'){
+    alert('A verified certificate cannot be printed until the participant has a complete earned ranking.');
+    return;
+  }
   window.print();
 }
 
@@ -4059,11 +4077,22 @@ function issueCert(){
   if(!requirePermission('issueCertificate','issue certificates')) return;
   const name=document.getElementById('cName').value.trim();
   const num=document.getElementById('cNum').value.trim();
-  const grade=document.getElementById('cGrade').value;
   const date=document.getElementById('cDate').value;
   if(!name||!num){alert('Please fill name and certificate number');return;}
+  const ranking=updateCertificateRankingState();
+  if(!ranking.grade || ranking.source!=='calculated'){
+    alert('This participant does not have a verified earned ranking. The certificate cannot be issued until all assessments are complete and the result earns Distinction, Merit, or Pass.');
+    return;
+  }
   if(certificates.find(c=>c.num===num)){alert('Certificate number already exists!');return;}
-  certificates.push({name,num,grade,date,issued:new Date().toLocaleDateString(),issuedBy:currentUser?.name||'Unknown'});
+  const grade=ranking.grade;
+  certificates.push({
+    name,num,grade,date,
+    score:ranking.score,
+    rankingSource:ranking.source,
+    issued:new Date().toLocaleDateString(),
+    issuedBy:currentUser?.name||'Unknown'
+  });
   saveCerts();
   renderCertList();
   logActivity('CERTIFICATE ISSUED', 'Certificate '+num+' issued for '+name+' (Grade: '+grade+')', 'info');
@@ -4072,6 +4101,21 @@ function issueCert(){
 
 function renderCertList(){
   const tbody=document.getElementById('certList');
+  refreshCertParticipantList();
+  const participantIndex=getCertificateParticipantIndex();
+  let rankingsChanged=false;
+  certificates.forEach(cert=>{
+    const result=findCertificateAssessmentResult(cert.name,participantIndex);
+    if(!result || result.ambiguous || !result.grade) return;
+    if(cert.grade!==result.grade || cert.score!==result.score || cert.rankingSource!=='calculated'){
+      cert.grade=result.grade;
+      cert.score=result.score;
+      cert.rankingSource='calculated';
+      cert.rankingUpdated=new Date().toISOString();
+      rankingsChanged=true;
+    }
+  });
+  if(rankingsChanged) saveCerts();
   document.getElementById('certCount').textContent=certificates.length+' issued';
   if(!certificates.length){
     tbody.innerHTML='<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--grey);">No certificates yet</td></tr>';
@@ -4081,13 +4125,17 @@ function renderCertList(){
   const currentNum=document.getElementById('cNum').value.trim();
   tbody.innerHTML=certificates.map((c,i)=>{
     const isSelected=c.num===currentNum;
+    const linkedResult=findCertificateAssessmentResult(c.name,participantIndex);
+    const displayedGrade=linkedResult&&!linkedResult.ambiguous&&linkedResult.grade
+      ? linkedResult.grade
+      : c.rankingSource==='calculated'?c.grade:'Unverified';
     const rowStyle=isSelected
       ?'cursor:pointer;background:rgba(26,92,42,0.08);border-left:3px solid #1A5C2A;'
       :'cursor:pointer;';
     return `<tr style="${rowStyle}" title="Click to preview certificate" data-cert-idx="${i}">
       <td style="font-family:'DM Mono',monospace;font-size:11px;" onclick="loadCert(${i})">${c.num}</td>
       <td style="font-size:13px;font-weight:600;" onclick="loadCert(${i})">${c.name}</td>
-      <td onclick="loadCert(${i})"><span class="badge ${gradeBadge[c.grade]||'badge-green'}">${c.grade}</span></td>
+      <td onclick="loadCert(${i})"><span class="badge ${gradeBadge[displayedGrade]||(displayedGrade==='Unverified'?'badge-red':'badge-green')}">${displayedGrade}</span></td>
       <td>
         <button class="btn btn-outline btn-sm" onclick="sendCert(${i})" title="Send certificate by email" style="white-space:nowrap;">📧 Send</button>
       </td>
@@ -4101,10 +4149,24 @@ function renderCertList(){
 function loadCert(i){
   const c=certificates[i];
   if(currentUser) logActivity('CERTIFICATE VIEWED','Viewed certificate '+c.num+' for '+c.name,'info');
+  clearCertSavedGradeOverride();
   document.getElementById('cName').value=c.name;
   document.getElementById('cNum').value=c.num;
-  document.getElementById('cGrade').value=c.grade;
   document.getElementById('cDate').value=c.date;
+  const currentResult=findCertificateAssessmentResult(c.name);
+  if(currentResult && !currentResult.ambiguous && currentResult.grade){
+    if(c.grade!==currentResult.grade || c.score!==currentResult.score){
+      const previousGrade=c.grade;
+      c.grade=currentResult.grade;
+      c.score=currentResult.score;
+      c.rankingSource='auto-total';
+      c.rankingUpdated=new Date().toISOString();
+      saveCerts();
+      if(currentUser) logActivity('CERTIFICATE RANKING SYNCED','Certificate '+c.num+' corrected from '+previousGrade+' to '+c.grade+' using weighted total '+currentResult.score.toFixed(1)+'%','warning');
+    }
+  }
+  certSavedGradeOverride=c.grade||null;
+  certSavedScoreOverride=c.score!==undefined && c.score!==null && Number.isFinite(Number(c.score))?Number(c.score):null;
   updatePreview();
   // Re-render list to update row highlight
   renderCertList();
@@ -4124,8 +4186,8 @@ function deleteCert(i){
   if(wasSelected){
     document.getElementById('cName').value='';
     document.getElementById('cNum').value='';
-    document.getElementById('cGrade').value='Distinction';
     document.getElementById('cDate').value='2026-06-07';
+    clearCertSavedGradeOverride();
     updatePreview();
   }
   renderCertList();
@@ -4137,6 +4199,11 @@ function sendCert(i){
   const c=certificates[i];
   // Step 1 — load cert into preview so it shows the right data
   loadCert(i);
+  const ranking=updateCertificateRankingState();
+  if(!ranking.grade || ranking.source!=='calculated'){
+    alert('This certificate cannot be emailed because no verified earned ranking matches the participant. Update or verify the assessment record first.');
+    return;
+  }
 
   const btn=document.querySelector(`button[onclick="sendCert(${i})"]`);
   const origHTML=btn?btn.innerHTML:'';
@@ -4147,7 +4214,7 @@ function sendCert(i){
   // Step 2 — render certificate to PDF and trigger download
   html2canvas(certEl,{
     scale:2,useCORS:true,allowTaint:true,
-    backgroundColor:'#FFFDF8',logging:false,
+    backgroundColor:'#FCFAF4',logging:false,
     width:certEl.offsetWidth,height:certEl.offsetHeight
   }).then(canvas=>{
     // Generate and auto-download the PDF
@@ -4155,7 +4222,7 @@ function sendCert(i){
     const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
     pdf.addImage(canvas.toDataURL('image/jpeg',1.0),'JPEG',0,0,297,210);
     const safeNum=c.num.replace(/[^a-z0-9]/gi,'_');
-    const filename=`IESS_Certificate_${safeNum}.pdf`;
+    const filename=`AEE_IESS_Partner_Certificate_${safeNum}.pdf`;
     pdf.save(filename);
 
     // Step 3 — after a short delay (let download start), open email client
@@ -4164,17 +4231,17 @@ function sendCert(i){
       if(btn){btn.innerHTML=origHTML;btn.disabled=false;}
 
       const gradeEmoji={Distinction:'🏆',Merit:'🥈',Pass:'🥉',Participation:'🎖️'}[c.grade]||'🏅';
-      const subject=`Your IESS Solar Training Certificate — ${c.grade}`;
+      const subject=`Your AEE Foundation × IESS Partner Training Certificate — ${c.grade}`;
       const body=
 `Dear ${c.name},
 
-Congratulations! Please find your official IESS Solar Training Programme Certificate attached to this email.
+Congratulations! Please find your official AEE Foundation × IESS Solar PV Partner Training Programme Certificate attached to this email.
 
 Certificate No: ${c.num}
 ${gradeEmoji} Grade: ${c.grade}
 Date: ${new Date(c.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}
 
-This certificate was issued by Integrated Energy & Smart Systems Ltd (COREN Licensed · Reg. No. 80576 · NSE Member).
+This certificate was issued in partnership by AEE Foundation and Integrated Energy & Smart Systems Ltd (COREN Licensed · Reg. No. 80576 · NSE Member).
 
 Best regards,
 IESS Training Team`;
@@ -4247,16 +4314,27 @@ function verifyCert(){
   const cert=certificates.find(c=>c.num.toUpperCase()===num);
   res.style.display='block';
   if(cert){
+    const assessmentResult=findCertificateAssessmentResult(cert.name);
+    const verifiedGrade=assessmentResult && !assessmentResult.ambiguous ? assessmentResult.grade : '';
+    const displayGrade=verifiedGrade || cert.grade;
+    const linkedToAssessment=!!verifiedGrade || cert.rankingSource==='calculated';
     const gradeColors={Distinction:'#C87D2A',Merit:'#2D8A45',Pass:'#3b82f6',Participation:'#4A5568'};
-    const gc=gradeColors[cert.grade]||'#C87D2A';
+    const gc=gradeColors[displayGrade]||'#C87D2A';
+    const statusTitle=linkedToAssessment?'Certificate Verified':'Certificate Record Found';
+    const statusNote=verifiedGrade
+      ?'Verified against the participant’s completed assessment record'
+      :linkedToAssessment
+        ?'Verified from the issued assessment-linked record'
+        :'Legacy record · no assessment total is currently linked';
     res.innerHTML=`<div style="background:rgba(26,92,42,0.15);border:1px solid rgba(26,92,42,0.3);border-radius:12px;padding:24px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:10px;">✅</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;font-weight:700;margin-bottom:6px;">Certificate Verified</div>
+      <div style="font-size:48px;margin-bottom:10px;">${linkedToAssessment?'✅':'⚠️'}</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;color:#fff;font-weight:700;margin-bottom:6px;">${statusTitle}</div>
       <div style="font-size:18px;color:rgba(255,255,255,0.9);font-weight:700;margin-bottom:4px;">${cert.name}</div>
-      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:12px;">IESS Solar Training · Cohort 1 · 2026</div>
-      <div style="display:inline-block;padding:8px 24px;border-radius:30px;background:${gc};color:#fff;font-family:'DM Mono',monospace;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:12px;">${cert.grade.toUpperCase()}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:12px;">AEE Foundation × IESS Partner Training · Cohort 1 · 2026</div>
+      <div style="display:inline-block;padding:8px 24px;border-radius:30px;background:${gc};color:#fff;font-family:'DM Mono',monospace;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:12px;">${displayGrade.toUpperCase()}</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.5);margin:-4px 0 12px;">${statusNote}</div>
       <div style="font-size:12px;color:rgba(255,255,255,0.35);font-family:'DM Mono',monospace;">Cert No: ${cert.num} · Issued: ${cert.issued}</div>
-      <div style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.2);font-family:'DM Mono',monospace;">IESS Ltd · COREN Reg. 80576 · Verified by IESS Platform</div>
+      <div style="margin-top:12px;font-size:11px;color:rgba(255,255,255,0.2);font-family:'DM Mono',monospace;">AEE Foundation × IESS Ltd · COREN Reg. 80576 · Verified by IESS Platform</div>
     </div>`;
   } else {
     res.innerHTML=`<div style="background:rgba(220,53,69,0.1);border:1px solid rgba(220,53,69,0.3);border-radius:12px;padding:24px;text-align:center;">
@@ -4544,7 +4622,7 @@ function chooseCable(system,currentA){
 function calcSolar(){
   try{
   // ═══ READ EDITABLE APPLIANCE ROWS ═══
-  // Each row has: [name, watts, qty, powered hours, duty cycle, surge]
+  // Each row has: [name input, watts input, qty input, hrs input, surge checkbox]
   const rows = document.querySelectorAll('#appTable tr.app-row');
   let wh = 0;
   let totalContinuousW = 0;
@@ -4554,13 +4632,10 @@ function calcSolar(){
     const watts = parseFloat(r.querySelector('.app-watts')?.value) || 0;
     const qty = parseFloat(r.querySelector('.app-qty')?.value) || 0;
     const hrs = parseFloat(r.querySelector('.app-hrs')?.value) || 0;
-    const dutyValue = parseFloat(r.querySelector('.app-duty')?.value);
-    const dutyPct = Number.isFinite(dutyValue) ? Math.min(100,Math.max(0,dutyValue)) : 100;
     const surge = r.querySelector('.app-surge')?.checked || false;
-    const rowWh = watts * qty * hrs * (dutyPct/100);
+    const rowWh = watts * qty * hrs;
     wh += rowWh;
-    // Duty cycle reduces daily energy, but inverter continuous and surge ratings
-    // must still cover the appliance's full rated demand while it is running.
+    // Continuous demand (Watts) — used for inverter sizing
     const continuousW = watts * qty;
     totalContinuousW += continuousW;
     // Only the largest motor contributes startup surge. The rest run continuously.
@@ -4586,11 +4661,8 @@ function calcSolar(){
   const peakSunHours = Math.max(2,parseFloat((document.getElementById('peakSunHours')||{}).value || '4.5'));
   const systemLossPct = Math.min(40,Math.max(10,parseFloat((document.getElementById('systemLossPct')||{}).value || '25')));
   const inverterEfficiencyPct = Math.min(98,Math.max(80,parseFloat((document.getElementById('inverterEfficiencyPct')||{}).value || '90')));
-  // Preserve an entered zero: cable length is often unknown until after the site survey.
-  const dcInput = parseFloat((document.getElementById('dcCableRunM')||{}).value);
-  const acInput = parseFloat((document.getElementById('acCableRunM')||{}).value);
-  const dcMetres = Number.isFinite(dcInput) ? Math.min(500,Math.max(0,dcInput)) : 0;
-  const acMetres = Number.isFinite(acInput) ? Math.min(500,Math.max(0,acInput)) : 0;
+  const dcMetres = Math.max(1,parseFloat((document.getElementById('dcCableRunM')||{}).value || '30'));
+  const acMetres = Math.max(1,parseFloat((document.getElementById('acCableRunM')||{}).value || '15'));
 
   // Core sizing math
   const kWh = wh/1000;
@@ -5169,19 +5241,18 @@ function generateQuotationPDF(){
 }
 // ═══ APPLIANCE TABLE MANAGEMENT ═══
 const DEFAULT_APPLIANCES = [
-  {name:'LED Bulbs', watts:10, qty:6, hrs:6, duty:100, surge:false},
-  {name:'Ceiling Fan', watts:75, qty:2, hrs:8, duty:100, surge:false},
-  {name:'TV 32 inch', watts:60, qty:1, hrs:5, duty:100, surge:false},
-  {name:'Refrigerator', watts:150, qty:1, hrs:24, duty:50, surge:true},
-  {name:'Phone Charger', watts:10, qty:3, hrs:3, duty:100, surge:false},
-  {name:'Laptop', watts:65, qty:1, hrs:6, duty:100, surge:false},
-  {name:'Air Conditioner 1.5HP', watts:1500, qty:0, hrs:8, duty:70, surge:true},
-  {name:'Water Pump 1HP', watts:750, qty:0, hrs:2, duty:100, surge:true}
+  {name:'LED Bulbs', watts:10, qty:6, hrs:6, surge:false},
+  {name:'Ceiling Fan', watts:75, qty:2, hrs:8, surge:false},
+  {name:'TV 32 inch', watts:60, qty:1, hrs:5, surge:false},
+  {name:'Refrigerator', watts:150, qty:1, hrs:24, surge:true},
+  {name:'Phone Charger', watts:10, qty:3, hrs:3, surge:false},
+  {name:'Laptop', watts:65, qty:1, hrs:6, surge:false},
+  {name:'Air Conditioner 1.5HP', watts:1500, qty:0, hrs:8, surge:true},
+  {name:'Water Pump 1HP', watts:750, qty:0, hrs:2, surge:true}
 ];
 
 function buildApplianceRow(app){
-  app = app || {name:'', watts:0, qty:1, hrs:1, duty:100, surge:false};
-  const duty = Number.isFinite(Number(app.duty)) ? Math.min(100,Math.max(0,Number(app.duty))) : 100;
+  app = app || {name:'', watts:0, qty:1, hrs:1, surge:false};
   const tr = document.createElement('tr');
   tr.className = 'app-row';
   tr.style.borderBottom = '1px solid #eee';
@@ -5190,7 +5261,6 @@ function buildApplianceRow(app){
     '<td style="padding:5px;text-align:center;"><input type="number" class="app-watts" value="'+app.watts+'" min="0" style="width:70px;padding:5px;border:1px solid var(--border);border-radius:5px;text-align:center;font-size:12px;" oninput="calcSolar()"></td>'+
     '<td style="padding:5px;text-align:center;"><input type="number" class="app-qty" value="'+app.qty+'" min="0" style="width:55px;padding:5px;border:1px solid var(--border);border-radius:5px;text-align:center;font-size:12px;" oninput="calcSolar()"></td>'+
     '<td style="padding:5px;text-align:center;"><input type="number" class="app-hrs" value="'+app.hrs+'" min="0" max="24" step="0.5" style="width:55px;padding:5px;border:1px solid var(--border);border-radius:5px;text-align:center;font-size:12px;" oninput="calcSolar()"></td>'+
-    '<td style="padding:5px;text-align:center;"><input type="number" class="app-duty" value="'+duty+'" min="0" max="100" step="5" title="Percentage of powered hours at full rated power" style="width:55px;padding:5px;border:1px solid var(--border);border-radius:5px;text-align:center;font-size:12px;" oninput="calcSolar()"></td>'+
     '<td style="padding:5px;text-align:center;"><label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-size:11px;"><input type="checkbox" class="app-surge" '+(app.surge?'checked':'')+' onchange="calcSolar()" style="cursor:pointer;width:16px;height:16px;accent-color:#c87d2a;"></label></td>'+
     '<td style="padding:5px;text-align:right;font-family:\'DM Mono\',monospace;font-size:11px;color:#1a5c2a;font-weight:600;" class="app-wh">0 Wh</td>'+
     '<td style="padding:5px;text-align:center;"><button onclick="removeAppliance(this)" style="padding:4px 8px;border:1px solid #ef4444;background:#fff;color:#ef4444;border-radius:4px;font-size:11px;cursor:pointer;" title="Remove">✕</button></td>';
@@ -5209,7 +5279,7 @@ function renderAppliances(list){
 function addAppliance(){
   const tbody = document.getElementById('appTable');
   if(!tbody) return;
-  const newRow = buildApplianceRow({name:'', watts:0, qty:1, hrs:1, duty:100, surge:false});
+  const newRow = buildApplianceRow({name:'', watts:0, qty:1, hrs:1, surge:false});
   tbody.appendChild(newRow);
   // Focus the name field
   setTimeout(()=>{
@@ -5529,11 +5599,14 @@ IESS_DB.onUpdate(function(key){
   // Re-render relevant pages if they're currently visible
   try{
     if(key === 'iess_certs' && document.getElementById('page-certificates')?.classList.contains('active')) renderCertList();
+    if(key === 'iess_quiz_results' && document.getElementById('page-certificates')?.classList.contains('active')){
+      renderCertList();
+      updatePreview();
+    }
     if(key === 'iess_att' && document.getElementById('page-attendance')?.classList.contains('active')) renderAttendance();
     if(key === 'iess_invoices' && document.getElementById('page-invoices')?.classList.contains('active')) renderInvoices();
     if(key === 'iess_quiz_results' && document.getElementById('page-quizzes')?.classList.contains('active')) renderQuizResults();
     if(key === 'iess_quiz_results' && document.getElementById('page-dashboard')?.classList.contains('active')) renderStaffParticipantScores();
-    if(key === 'iess_application_settings' && document.getElementById('page-dashboard')?.classList.contains('active')) renderApplicationIntakeControl();
     if(key === 'iess_activity_log' && document.getElementById('page-activity')?.classList.contains('active')) renderActivityLog();
     if(key === 'iess_invoices_trash' && document.getElementById('page-trash')?.classList.contains('active')) renderTrash();
     if(key === 'iess_market_prices'){
@@ -6270,7 +6343,7 @@ function flagCheat(type, description){
   }
 }
 
-async function submitQuiz(timeout, disqualified){
+function submitQuiz(timeout, disqualified){
   if(QUIZ_TIMER) clearInterval(QUIZ_TIMER);
   stopAntiCheatMonitoring();
   
@@ -6334,7 +6407,7 @@ async function submitQuiz(timeout, disqualified){
     timedOut: !!timeout,
     weight: CURRENT_QUIZ.bank.weight
   };
-  const saveState=await saveQuizResult(result);
+  saveQuizResult(result);
   
   // Show result screen
   document.getElementById('quiz-question-area').style.display = 'none';
@@ -6353,7 +6426,6 @@ async function submitQuiz(timeout, disqualified){
     '<div><strong>Time Taken:</strong> '+formatTime(timeTaken)+'</div>'+
     '<div><strong>Quiz:</strong> '+CURRENT_QUIZ.bank.title+'</div>'+
     '<div><strong>Weight:</strong> '+CURRENT_QUIZ.bank.weight+'%</div>'+
-    '<div><strong>Cloud record:</strong> '+(saveState.cloudSaved?'Saved':'Pending sync')+'</div>'+
     '</div>';
   
   if(QUIZ_CHEAT_COUNT > 0){
@@ -6380,24 +6452,12 @@ function closeQuiz(){
 function loadQuizResults(){
   try{ return JSON.parse(IESS_DB.get('iess_quiz_results')||'[]'); }catch(e){ return []; }
 }
-async function saveQuizResult(result){
+function saveQuizResult(result){
   const results = loadQuizResults();
   // Remove old attempt by same user for same quiz (overwrite)
-  const filtered = results.filter(r => !(
-    r.quizId === result.quizId &&
-    normalizedParticipantEmail(r.userEmail) === normalizedParticipantEmail(result.userEmail)
-  ));
+  const filtered = results.filter(r => !(r.quizId === result.quizId && r.userEmail === result.userEmail));
   filtered.unshift(result);
   IESS_DB.set('iess_quiz_results', JSON.stringify(filtered));
-  try{
-    await IESS_DB.saveQuizResultCloud(result);
-    result.cloudSaved=true;
-    return {cloudSaved:true};
-  }catch(error){
-    console.error('Quiz score cloud save failed:',error);
-    result.cloudSaved=false;
-    return {cloudSaved:false,error:error.message};
-  }
 }
 
 function renderQuizResults(){
@@ -6603,7 +6663,6 @@ window.addEventListener('hashchange', handleRouting);
         <div class="form-group"><label class="form-label">Subject</label><input class="form-input" id="emailSubject" maxlength="160"></div>
         <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" id="emailBody" rows="11" style="min-height:230px;resize:vertical;"></textarea></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-primary" type="button" onclick="sendApplicationApprovalEmailFromModal()">✉ Send automatically</button>
           <button class="btn btn-primary" type="button" onclick="sendApplicationEmailDraft()">✉ Open email app</button>
           <button class="btn btn-gold" type="button" onclick="markApplicationEmailed()">✓ Mark as contacted</button>
           <button class="btn btn-outline" type="button" onclick="closeApplicationEmailModal()">Cancel</button>
