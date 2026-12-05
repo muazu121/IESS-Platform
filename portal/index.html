@@ -4020,6 +4020,72 @@ function updatePreview(){
   }
 }
 
+function waitForCertificateRender(certEl){
+  const imageWaits=[...certEl.querySelectorAll('img')]
+    .filter(image=>image.getAttribute('src'))
+    .map(image=>{
+    if(image.complete){
+      return image.naturalWidth>0?Promise.resolve():Promise.reject(new Error('Certificate image failed to load: '+(image.alt||'image')));
+    }
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('Certificate image timed out: '+(image.alt||'image'))),8000);
+      image.addEventListener('load',()=>{clearTimeout(timer);resolve();},{once:true});
+      image.addEventListener('error',()=>{clearTimeout(timer);reject(new Error('Certificate image failed to load: '+(image.alt||'image')));},{once:true});
+    });
+  });
+  const fontsReady=document.fonts?.ready?.catch(()=>{})||Promise.resolve();
+  return Promise.all([fontsReady,...imageWaits]).then(()=>
+    new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+  );
+}
+
+async function createCertificateCanvas(certEl){
+  await waitForCertificateRender(certEl);
+  const width=certEl.scrollWidth||certEl.offsetWidth||794;
+  const height=certEl.scrollHeight||certEl.offsetHeight||560;
+  let lastError=null;
+  for(const scale of [2,1.5,1.25]){
+    try{
+      const canvas=await html2canvas(certEl,{
+        scale,
+        useCORS:true,
+        allowTaint:false,
+        backgroundColor:'#FCFAF4',
+        logging:false,
+        width,
+        height,
+        windowWidth:width,
+        windowHeight:height,
+        imageTimeout:15000
+      });
+      if(!canvas.width||!canvas.height) throw new Error('Certificate capture returned an empty canvas');
+      return canvas;
+    }catch(error){
+      lastError=error;
+      console.warn('Certificate capture attempt failed at scale '+scale+':',error);
+      await new Promise(resolve=>setTimeout(resolve,350));
+    }
+  }
+  throw lastError||new Error('Certificate capture failed');
+}
+
+async function createCertificatePdf(certEl){
+  const canvas=await createCertificateCanvas(certEl);
+  const JsPDF=window.jspdf?.jsPDF;
+  if(!JsPDF) throw new Error('PDF library is unavailable');
+  const pdf=new JsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  let imageData;
+  let imageFormat='JPEG';
+  try{
+    imageData=canvas.toDataURL('image/jpeg',0.98);
+  }catch(error){
+    imageData=canvas.toDataURL('image/png');
+    imageFormat='PNG';
+  }
+  pdf.addImage(imageData,imageFormat,0,0,297,210);
+  return pdf;
+}
+
 function downloadCert(){
   const name=document.getElementById('cName').value.trim();
   if(!name){alert('Please enter participant name first');return;}
@@ -4028,8 +4094,6 @@ function downloadCert(){
     alert('A verified certificate cannot be generated.\n\nThe participant must have a complete assessment result that earns Distinction, Merit, or Pass.');
     return;
   }
-  logActivity('CERTIFICATE DOWNLOADED','Generated certificate PDF for '+name,'info');
-
   const certEl=document.getElementById('certPreview');
   if(!certEl){alert('Certificate preview not found');return;}
 
@@ -4037,26 +4101,14 @@ function downloadCert(){
   const origText=btn?btn.innerHTML:'';
   if(btn){btn.innerHTML='&#8987; Generating PDF...';btn.disabled=true;}
 
-  html2canvas(certEl,{
-    scale:2,
-    useCORS:true,
-    allowTaint:true,
-    backgroundColor:'#FCFAF4',
-    logging:false,
-    width:certEl.offsetWidth,
-    height:certEl.offsetHeight
-  }).then(canvas=>{
-    const {jsPDF}=window.jspdf;
-    // A4 landscape: 297mm x 210mm
-    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-    const imgData=canvas.toDataURL('image/jpeg',1.0);
-    // Fill the entire A4 landscape page
-    pdf.addImage(imgData,'JPEG',0,0,297,210);
+  createCertificatePdf(certEl).then(pdf=>{
     const safeName=name.replace(/[^a-z0-9]/gi,'_');
     pdf.save('AEE_IESS_Partner_Certificate_'+safeName+'.pdf');
+    logActivity('CERTIFICATE DOWNLOADED','Generated certificate PDF for '+name,'info');
   }).catch(err=>{
     console.error('Certificate PDF error:',err);
-    alert('Failed to generate PDF. Please try again.');
+    logActivity('CERTIFICATE PDF FAILED','PDF generation failed for '+name+': '+err.message,'critical');
+    alert('Failed to generate PDF.\n\n'+err.message+'\n\nPlease refresh the page and try again.');
   }).finally(()=>{
     if(btn){btn.innerHTML=origText;btn.disabled=false;}
   });
@@ -4212,15 +4264,7 @@ function sendCert(i){
   const certEl=document.getElementById('certPreview');
 
   // Step 2 — render certificate to PDF and trigger download
-  html2canvas(certEl,{
-    scale:2,useCORS:true,allowTaint:true,
-    backgroundColor:'#FCFAF4',logging:false,
-    width:certEl.offsetWidth,height:certEl.offsetHeight
-  }).then(canvas=>{
-    // Generate and auto-download the PDF
-    const {jsPDF}=window.jspdf;
-    const pdf=new jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
-    pdf.addImage(canvas.toDataURL('image/jpeg',1.0),'JPEG',0,0,297,210);
+  createCertificatePdf(certEl).then(pdf=>{
     const safeNum=c.num.replace(/[^a-z0-9]/gi,'_');
     const filename=`AEE_IESS_Partner_Certificate_${safeNum}.pdf`;
     pdf.save(filename);
@@ -4255,7 +4299,7 @@ IESS Training Team`;
   }).catch(err=>{
     if(btn){btn.innerHTML=origHTML;btn.disabled=false;}
     console.error('sendCert error:',err);
-    alert('Failed to generate certificate PDF. Please try again.');
+    alert('Failed to generate certificate PDF.\n\n'+err.message+'\n\nPlease refresh the page and try again.');
   });
 }
 
